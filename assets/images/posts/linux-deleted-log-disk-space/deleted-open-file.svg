@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="424" viewBox="0 0 760 424" role="img" aria-label="A process, app.sh with PID 3568, still holds file descriptor 1 open on the app.log inode: 150 MB of blocks with a link count of 0. The directory entry /data/app.log that used to point at the inode was removed by rm. du walks names and finds 0; df counts used filesystem blocks and finds 151M.">
+<title>A deleted file stays on disk while a descriptor still points at it</title>
+<rect x="0.0" y="0.0" width="760.0" height="424.0" rx="0" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="220.0" height="176.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36.0" y="46.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">PROCESS</text>
+<rect x="270.0" y="20.0" width="470.0" height="176.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="286.0" y="46.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">FILESYSTEM</text>
+<text x="382.6" y="46.0" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#526579" text-anchor="start">/data</text>
+<rect x="20.0" y="236.0" width="220.0" height="168.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36.0" y="262.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">AFTER</text>
+<text x="89.1" y="262.0" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#526579" text-anchor="start">rm</text>
+<rect x="270.0" y="236.0" width="470.0" height="168.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="286.0" y="262.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">WHAT EACH TOOL COUNTS</text>
+<rect x="40.0" y="58.0" width="180.0" height="118.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="56.0" y="86.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">app.sh</text>
+<text x="56.0" y="106.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">PID 3568</text>
+<rect x="56.0" y="126.0" width="72.0" height="32.0" rx="8" fill="#dce8f4" stroke="#283541" stroke-width="1.5"/>
+<text x="92.0" y="147.0" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="middle">fd 1</text>
+<rect x="300.0" y="58.0" width="210.0" height="118.0" rx="12" fill="#dce8f4" stroke="#283541" stroke-width="2"/>
+<text x="316.0" y="86.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">app.log data</text>
+<text x="316.0" y="106.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">inode 2, 150 MB of blocks</text>
+<rect x="316.0" y="124.0" width="74.8" height="30.0" rx="8" fill="#ffffff" stroke="#283541" stroke-width="1.5"/>
+<text x="353.4" y="144.0" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="middle">links 0</text>
+<rect x="570.0" y="72.0" width="150.0" height="58.0" rx="12" fill="#ffffff" stroke="#8a99a8" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="584.0" y="97.0" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579" text-anchor="start">/data/app.log</text>
+<line x1="580.0" y1="92.5" x2="689.8" y2="92.5" stroke="#17212b" stroke-width="1.75" stroke-linecap="butt"/>
+<text x="584.0" y="117.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">name removed by rm</text>
+<path d="M 128.0 142.0 L 280.0 142.0" fill="none" stroke="#17212b" stroke-width="2.75" stroke-linejoin="round"/><path d="M 292.0 142.0 L 279.0 148.0 L 279.0 136.0 Z" fill="#17212b"/>
+<text x="138.0" y="134.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#17212b" text-anchor="start">writes</text>
+<path d="M 570.0 101.0 L 528.0 101.0" fill="none" stroke="#8a99a8" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><path d="M 518.0 101.0 L 529.0 95.9 L 529.0 106.1 Z" fill="#8a99a8"/>
+<line x1="535.0" y1="108.0" x2="549.0" y2="94.0" stroke="#17212b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="535.0" y1="94.0" x2="549.0" y2="108.0" stroke="#17212b" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="300.0" y="274.0" width="210.0" height="110.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="316.0" y="302.0" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">df -h /data</text>
+<text x="316.0" y="322.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">counts used blocks</text>
+<text x="316.0" y="364.0" font-family="Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#17212b" text-anchor="start">151M</text>
+<text x="393.4" y="364.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">used</text>
+<rect x="554.0" y="274.0" width="166.0" height="110.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="570.0" y="302.0" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">du -sh /data</text>
+<text x="570.0" y="322.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">walks names</text>
+<text x="570.0" y="364.0" font-family="Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#17212b" text-anchor="start">0</text>
+<text x="596.9" y="364.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">found</text>
+<path d="M 405.0 274.0 L 405.0 196.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 405.0 184.0 L 411.0 197.0 L 399.0 197.0 Z" fill="#17212b"/>
+<text x="415.0" y="221.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#17212b" text-anchor="start">reads blocks</text>
+<path d="M 637.0 274.0 L 637.0 150.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 637.0 138.0 L 643.0 151.0 L 631.0 151.0 Z" fill="#17212b"/>
+<text x="647.0" y="221.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#17212b" text-anchor="start">reads names</text>
+<rect x="36.0" y="266.0" width="188.0" height="32.0" rx="8" fill="#ffffff" stroke="#aab9c7" stroke-width="1.5"/>
+<text x="50.0" y="287.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">name</text>
+<text x="210.0" y="287.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="end">gone</text>
+<rect x="36.0" y="306.0" width="188.0" height="32.0" rx="8" fill="#ffffff" stroke="#aab9c7" stroke-width="1.5"/>
+<text x="50.0" y="327.0" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">fd 1</text>
+<text x="210.0" y="327.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="end">open</text>
+<rect x="36.0" y="346.0" width="188.0" height="32.0" rx="8" fill="#ffffff" stroke="#aab9c7" stroke-width="1.5"/>
+<text x="50.0" y="367.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">data</text>
+<text x="210.0" y="367.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#17212b" text-anchor="end">stays</text>
+</svg>

@@ -1,0 +1,21 @@
+# A Pod with pod-level resources where the memory request equals the limit.
+# On a LimitedSwap node, Kubernetes 1.38 gives this Pod no swap at all,
+# even though the container asks for less memory than the Pod limit.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: batch-worker
+spec:
+  nodeName: k138-worker
+  resources:
+    requests:
+      memory: 256Mi
+    limits:
+      memory: 256Mi
+  containers:
+  - name: worker
+    image: busybox:1.37
+    command: ["sleep", "3600"]
+    resources:
+      requests:
+        memory: 128Mi

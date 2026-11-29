@@ -1,0 +1,7 @@
+# A kuberc file with an allowlist entry that still uses the deprecated "name" field.
+apiVersion: kubectl.config.k8s.io/v1beta1
+kind: Preference
+credentialPluginPolicy: Allowlist
+credentialPluginAllowlist:
+- name: aws
+- command: gke-gcloud-auth-plugin

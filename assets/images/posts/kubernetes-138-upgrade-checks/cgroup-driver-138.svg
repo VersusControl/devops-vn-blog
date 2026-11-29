@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" role="img" aria-label="How the kubelet learns the cgroup driver. In 1.37 the kubelet asks the container runtime with the CRI RuntimeConfig call; if the runtime gives no answer, it falls back to cgroupDriver: systemd in config.yaml, and the node registers either way. In 1.38 the runtime is the only source: containerd 2.0 or newer, or CRI-O 1.28 or newer, answers systemd and the node registers; containerd 1.7 can't report the driver, so the kubelet retries and exits and the node never registers. A cgroupDriver line in config.yaml is rejected unless the LegacyCgroupDriverFallback feature gate is on.">
+<title>In 1.38 the container runtime is the only source of the cgroup driver</title>
+<rect x="0.0" y="0.0" width="760.0" height="620.0" rx="0" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="720.0" height="228.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36.0" y="48.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">1.37</text>
+<text x="75.2" y="47.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">RUNTIME FIRST, FILE AS FALLBACK</text>
+<rect x="20.0" y="268.0" width="720.0" height="332.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36.0" y="296.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">1.38</text>
+<text x="75.2" y="295.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">RUNTIME IS THE ONLY SOURCE</text>
+<rect x="40.0" y="64.0" width="90.0" height="60.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="54.0" y="90.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">kubelet</text>
+<text x="54.0" y="110.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">v1.37</text>
+<rect x="260.0" y="64.0" width="200.0" height="60.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="274.0" y="90.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">container runtime</text>
+<text x="274.0" y="110.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">asked first</text>
+<rect x="570.0" y="64.0" width="150.0" height="60.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="584.0" y="90.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">node registers</text>
+<text x="584.0" y="110.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">Ready</text>
+<rect x="260.0" y="168.0" width="200.0" height="60.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="274.0" y="194.0" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">config.yaml</text>
+<text x="274.0" y="214.0" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#526579" text-anchor="start">cgroupDriver: systemd</text>
+<rect x="40.0" y="312.0" width="90.0" height="60.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="54.0" y="338.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">kubelet</text>
+<text x="54.0" y="358.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">v1.38</text>
+<rect x="260.0" y="312.0" width="200.0" height="60.0" rx="12" fill="#dce8f4" stroke="#283541" stroke-width="2"/>
+<text x="274.0" y="338.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">containerd 2.0+</text>
+<text x="274.0" y="358.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">or CRI-O 1.28+</text>
+<rect x="570.0" y="312.0" width="150.0" height="60.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="584.0" y="338.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">node registers</text>
+<text x="584.0" y="358.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">Ready</text>
+<rect x="260.0" y="400.0" width="200.0" height="60.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="274.0" y="426.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">containerd 1.7</text>
+<text x="274.0" y="446.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">can't report the driver</text>
+<rect x="570.0" y="400.0" width="150.0" height="60.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="584.0" y="426.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">kubelet exits</text>
+<text x="584.0" y="446.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">node not registered</text>
+<rect x="40.0" y="488.0" width="270.0" height="92.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="54.0" y="512.0" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">config.yaml</text>
+<text x="54.0" y="532.0" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#526579" text-anchor="start">cgroupDriver: systemd</text>
+<text x="54.0" y="550.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">rejected unless the feature gate</text>
+<text x="54.0" y="567.0" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#17212b" text-anchor="start">LegacyCgroupDriverFallback</text>
+<text x="246.7" y="567.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">is on</text>
+<path d="M 130.0 94.0 L 240.0 94.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 252.0 94.0 L 239.0 100.0 L 239.0 88.0 Z" fill="#17212b"/>
+<text x="195.0" y="85.0" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#17212b" text-anchor="middle">RuntimeConfig</text>
+<path d="M 460.0 94.0 L 550.0 94.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 562.0 94.0 L 549.0 100.0 L 549.0 88.0 Z" fill="#17212b"/>
+<text x="515.0" y="85.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#17212b" text-anchor="middle">driver</text>
+<path d="M 360.0 124.0 L 360.0 148.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 360.0 160.0 L 354.0 147.0 L 366.0 147.0 Z" fill="#17212b"/>
+<text x="370.0" y="150.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#17212b" text-anchor="start">no answer</text>
+<path d="M 460.0 198.0 L 645.0 198.0 L 645.0 144.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 645.0 132.0 L 651.0 145.0 L 639.0 145.0 Z" fill="#17212b"/>
+<text x="472.0" y="189.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#17212b" text-anchor="start">fallback</text>
+<path d="M 130.0 342.0 L 240.0 342.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 252.0 342.0 L 239.0 348.0 L 239.0 336.0 Z" fill="#17212b"/>
+<text x="195.0" y="333.0" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#17212b" text-anchor="middle">RuntimeConfig</text>
+<path d="M 460.0 342.0 L 550.0 342.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 562.0 342.0 L 549.0 348.0 L 549.0 336.0 Z" fill="#17212b"/>
+<text x="515.0" y="333.0" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#17212b" text-anchor="middle">"systemd"</text>
+<path d="M 110.0 372.0 L 110.0 430.0 L 240.0 430.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 252.0 430.0 L 239.0 436.0 L 239.0 424.0 Z" fill="#17212b"/>
+<text x="122.0" y="421.0" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#17212b" text-anchor="start">RuntimeConfig</text>
+<path d="M 460.0 430.0 L 550.0 430.0" fill="none" stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"/><path d="M 562.0 430.0 L 549.0 436.0 L 549.0 424.0 Z" fill="#17212b"/>
+<text x="515.0" y="421.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#17212b" text-anchor="middle">no answer</text>
+<text x="515.0" y="449.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="middle">retries</text>
+<path d="M 60.0 488.0 L 60.0 392.0" fill="none" stroke="#8a99a8" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M 60.0 380.0 L 66.0 393.0 L 54.0 393.0 Z" fill="#8a99a8"/>
+<line x1="53.0" y1="449.0" x2="67.0" y2="435.0" stroke="#17212b" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="53.0" y1="435.0" x2="67.0" y2="449.0" stroke="#17212b" stroke-width="2.5" stroke-linecap="round"/>
+<text x="74.0" y="446.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#17212b" text-anchor="start">rejected</text>
+</svg>
