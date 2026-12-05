@@ -1,0 +1,25 @@
+# A small workload: each Pod runs WORKERS busy loops.
+# Every loop keeps one CPU fully busy whenever it gets one.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spinners
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spinners
+  template:
+    metadata:
+      labels:
+        app: spinners
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: psi-lab-worker
+      containers:
+      - name: spin
+        image: busybox:1.37
+        env:
+        - name: WORKERS
+          value: "2"
+        command: ["sh", "-c", "for i in $(seq $WORKERS); do (while :; do :; done) & done; wait"]

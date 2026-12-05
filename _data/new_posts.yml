@@ -1,6 +1,18 @@
 # Latest posts shown on the home page. All entries link to translated
 # English posts. Update as new folders are translated.
 
+- title: "How One Trailing Slash Can Skip Your Spring Boot Security Rule"
+  subtitle: "How a slash at the end of one Actuator setting leaves an endpoint public in Spring Boot (CVE-2026-59414), how to check your apps, and three ways to fix it."
+  category: "Security · Spring Boot"
+  image: /assets/images/posts/spring-boot-trailing-slash-security/cover.svg
+  url: /spring-boot-trailing-slash-security/
+
+- title: "kubectl top Can't See Your Pods Waiting for CPU"
+  subtitle: "Why CPU usage can look the same while your Pods are starving, how to read CPU pressure (PSI) in Kubernetes, and how to alert on it."
+  category: Kubernetes
+  image: /assets/images/posts/kubernetes-psi-cpu-pressure/cover.svg
+  url: /kubernetes-psi-cpu-pressure/
+
 - title: "AWS ELB for Envoy"
   subtitle: "What ELB for Envoy is, why AWS built it, where it beats running Envoy yourself or using an ALB, and how to create and update a proxy with the AWS CLI."
   category: AWS
@@ -42,15 +54,3 @@
   category: Kubernetes
   image: /assets/images/posts/kubernetes-01-what-is-kubernetes/cover.svg
   url: /kubernetes-basics-01-what-is-kubernetes/
-
-- title: "ArgoCD Getting Started"
-  subtitle: "An intro to Argo CD and the GitOps workflow for deploying apps on Kubernetes."
-  category: Kubernetes
-  image: /assets/images/posts/argocd-01-getting-started/bookinfo.png
-  url: /argocd-01-getting-started/
-
-- title: "Networking for DevOps"
-  subtitle: "A shared map of how data travels across a network, one layer at a time."
-  category: Networking
-  image: /assets/images/posts/networking-osi-model/cover.png
-  url: /networking-osi-model/

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="444" viewBox="0 0 760 444" role="img" aria-label="The same request with no login, GET /actuator/env-admin, under two settings. With path-mapping env-admin, the pattern /actuator/env-admin/** matches, the Actuator rule hasRole ADMIN applies, and the answer is 401, login required. With path-mapping env-admin/ and a trailing slash, the pattern is /actuator/env-admin//** with a double slash and does not match, so the request falls through to the fallback rule anyRequest().permitAll(), and the answer is 200 with the secret demo-not-a-real-secret.">
+<title>One trailing slash breaks the Actuator match, and the fallback rule decides the result</title>
+<rect x="0" y="0" width="760" height="444" rx="0" fill="#ffffff"/>
+<rect x="20" y="20" width="720" height="64" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36" y="56.5" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">SAME REQUEST, NO LOGIN</text>
+<rect x="236" y="34" width="225" height="36" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="348.5" y="57" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="middle">GET /actuator/env-admin</text>
+<text x="479" y="56.5" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">sent to both setups below</text>
+<rect x="20" y="104" width="720" height="150" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36" y="128" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">PATH-MAPPING</text>
+<text x="152" y="128" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#526579" text-anchor="start">= env-admin</text>
+<rect x="36" y="138" width="208" height="98" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="50" y="168" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Pattern</text>
+<text x="50" y="192" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">/actuator/env-admin/**</text>
+<text x="50" y="216" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">matches the request</text>
+<rect x="304" y="138" width="156" height="98" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="320" y="168" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Actuator rule</text>
+<text x="320" y="192" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">hasRole(&quot;ADMIN&quot;)</text>
+<text x="320" y="214" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">checked first</text>
+<rect x="520" y="138" width="204" height="98" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="536" y="170" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="20" font-weight="700" fill="#17212b" text-anchor="start">401</text>
+<text x="577" y="169" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">login required</text>
+<text x="536" y="194" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">secret stays hidden</text>
+<path d="M 244 187 L 284 187" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/><path d="M 296 187 L 283 192.5 L 283 181.5 Z" fill="#283541"/>
+<path d="M 460 187 L 500 187" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/><path d="M 512 187 L 499 192.5 L 499 181.5 Z" fill="#283541"/>
+<rect x="20" y="274" width="720" height="150" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36" y="298" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">PATH-MAPPING</text>
+<text x="152" y="298" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#526579" text-anchor="start">= env-admin<tspan fill="#c62f45">/</tspan></text>
+<rect x="36" y="308" width="208" height="98" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="50" y="338" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Pattern</text>
+<text x="50" y="362" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">/actuator/env-admin<tspan fill="#c62f45">//</tspan>**</text>
+<text x="50" y="386" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#c62f45" text-anchor="start">no match, falls through</text>
+<rect x="304" y="308" width="156" height="98" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="320" y="338" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Fallback rule</text>
+<text x="320" y="362" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">anyRequest()</text>
+<text x="320" y="380" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">.permitAll()</text>
+<rect x="520" y="308" width="204" height="98" rx="12" fill="#dce8f4" stroke="#283541" stroke-width="2"/>
+<text x="536" y="340" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="20" font-weight="700" fill="#17212b" text-anchor="start">200</text>
+<text x="579" y="339" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">secret returned</text>
+<rect x="534" y="358" width="176" height="28" rx="8" fill="#ffffff" stroke="#283541" stroke-width="1.5"/>
+<text x="622" y="376.5" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#17212b" text-anchor="middle">demo-not-a-real-secret</text>
+<path d="M 244 357 L 284 357" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/><path d="M 296 357 L 283 362.5 L 283 351.5 Z" fill="#283541"/>
+<path d="M 460 357 L 500 357" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/><path d="M 512 357 L 499 362.5 L 499 351.5 Z" fill="#283541"/>
+</svg>

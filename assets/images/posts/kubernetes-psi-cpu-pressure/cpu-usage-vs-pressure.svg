@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="566" viewBox="0 0 760 566" role="img" aria-label="A 2 by 2 grid with CPU usage from kubectl top on the x-axis and CPU pressure from PSI on the y-axis, both from low to high. High usage, low pressure: Run A, 2000m and 10%, busy but the work fits. High usage, high pressure: Run B, 2000m and 97%, contention with more work than CPU; an arrow from A up to B marks the same usage. Low usage, high pressure: Run C, 530m and 76%, throttled by its own 500m limit, 2,388 of 2,395 periods throttled. Low usage, low pressure: idle. Usage alone cannot tell A from B; you need both axes.">
+<title>CPU usage vs CPU pressure: you need both axes to know what is wrong</title>
+<rect x="0.0" y="0.0" width="760.0" height="566.0" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="92.0" y="28.0" width="312.0" height="222.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="108.0" y="54.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">THROTTLED</text>
+<rect x="412.0" y="28.0" width="312.0" height="222.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="428.0" y="54.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">CONTENTION</text>
+<rect x="92.0" y="270.0" width="312.0" height="222.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="108.0" y="296.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">IDLE</text>
+<rect x="412.0" y="270.0" width="312.0" height="222.0" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="428.0" y="296.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">WORK FITS</text>
+<rect x="108.0" y="70.0" width="280.0" height="164.0" rx="12" fill="#dce8f4" stroke="#283541" stroke-width="2"/>
+<text x="124.0" y="98.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Run C</text>
+<text x="124.0" y="122.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">usage, 500m limit</text>
+<text x="124.0" y="148.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#17212b" text-anchor="start">530m</text>
+<rect x="124.0" y="158.0" width="116.0" height="8.0" rx="4" fill="#ffffff" stroke="#aab9c7" stroke-width="1"/>
+<rect x="124.0" y="158.0" width="30.7" height="8.0" rx="4" fill="#526579" stroke="none" stroke-width="2"/>
+<line x1="153.0" y1="153" x2="153.0" y2="171" stroke="#17212b" stroke-width="2"/>
+<text x="256.0" y="122.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">pressure</text>
+<text x="256.0" y="148.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#17212b" text-anchor="start">76%</text>
+<rect x="256.0" y="158.0" width="116.0" height="8.0" rx="4" fill="#ffffff" stroke="#aab9c7" stroke-width="1"/>
+<rect x="256.0" y="158.0" width="88.2" height="8.0" rx="4" fill="#17212b" stroke="none" stroke-width="2"/>
+<line x1="124" y1="182" x2="372" y2="182" stroke="#d3dbe3" stroke-width="1.5"/>
+<text x="124.0" y="204.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">Capped by its own limit</text>
+<text x="124.0" y="223.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">2,388 of 2,395 periods throttled</text>
+<rect x="428.0" y="70.0" width="280.0" height="164.0" rx="12" fill="#dce8f4" stroke="#283541" stroke-width="2"/>
+<text x="444.0" y="98.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Run B</text>
+<text x="444.0" y="122.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">usage</text>
+<text x="444.0" y="148.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#17212b" text-anchor="start">2000m</text>
+<rect x="444.0" y="158.0" width="116.0" height="8.0" rx="4" fill="#ffffff" stroke="#aab9c7" stroke-width="1"/>
+<rect x="444.0" y="158.0" width="116.0" height="8.0" rx="4" fill="#526579" stroke="none" stroke-width="2"/>
+<text x="576.0" y="122.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">pressure</text>
+<text x="576.0" y="148.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#17212b" text-anchor="start">97%</text>
+<rect x="576.0" y="158.0" width="116.0" height="8.0" rx="4" fill="#ffffff" stroke="#aab9c7" stroke-width="1"/>
+<rect x="576.0" y="158.0" width="112.5" height="8.0" rx="4" fill="#17212b" stroke="none" stroke-width="2"/>
+<line x1="444" y1="182" x2="692" y2="182" stroke="#d3dbe3" stroke-width="1.5"/>
+<text x="444.0" y="204.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">More work than CPU</text>
+<text x="444.0" y="223.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">4 of 6 loops wait for a CPU</text>
+<rect x="428.0" y="312.0" width="280.0" height="164.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="444.0" y="340.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Run A</text>
+<text x="444.0" y="364.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">usage</text>
+<text x="444.0" y="390.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#17212b" text-anchor="start">2000m</text>
+<rect x="444.0" y="400.0" width="116.0" height="8.0" rx="4" fill="#ffffff" stroke="#aab9c7" stroke-width="1"/>
+<rect x="444.0" y="400.0" width="116.0" height="8.0" rx="4" fill="#526579" stroke="none" stroke-width="2"/>
+<text x="576.0" y="364.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">pressure</text>
+<text x="576.0" y="390.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#17212b" text-anchor="start">10%</text>
+<rect x="576.0" y="400.0" width="116.0" height="8.0" rx="4" fill="#ffffff" stroke="#aab9c7" stroke-width="1"/>
+<rect x="576.0" y="400.0" width="11.6" height="8.0" rx="4" fill="#17212b" stroke="none" stroke-width="2"/>
+<line x1="444" y1="424" x2="692" y2="424" stroke="#d3dbe3" stroke-width="1.5"/>
+<text x="444.0" y="446.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">Busy, the work fits</text>
+<text x="444.0" y="465.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">2 loops on 2 CPUs, nothing waits</text>
+<rect x="108.0" y="312.0" width="280.0" height="164.0" rx="12" fill="none" stroke="#8a99a8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="248.0" y="390.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#526579" text-anchor="middle">Nothing busy, nothing waiting</text>
+<text x="248.0" y="412.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">no lab run here</text>
+<path d="M 660.0 312.0 L 660.0 254.0" fill="none" stroke="#17212b" stroke-width="2.5"/>
+<path d="M 660.0 242.0 L 666.5 255.0 L 653.5 255.0 Z" fill="#17212b"/>
+<text x="648.0" y="296.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#17212b" text-anchor="end">same usage</text>
+<path d="M 76.0 504.0 L 76.0 36.0" fill="none" stroke="#17212b" stroke-width="2.5"/>
+<path d="M 76.0 24.0 L 82.5 37.0 L 69.5 37.0 Z" fill="#17212b"/>
+<path d="M 76.0 504.0 L 730.0 504.0" fill="none" stroke="#17212b" stroke-width="2.5"/>
+<path d="M 742.0 504.0 L 729.0 510.5 L 729.0 497.5 Z" fill="#17212b"/>
+<text x="66.0" y="143.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="end">high</text>
+<text x="66.0" y="385.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="end">low</text>
+<text x="248.0" y="526.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="middle">low</text>
+<text x="568.0" y="526.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="middle">high</text>
+<text x="26.0" y="260.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="middle" transform="rotate(-90 26.0 260.0)">CPU pressure (PSI)</text>
+<text x="321.7" y="552" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b">CPU usage (<tspan font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400">kubectl top</tspan>)</text>
+</svg>

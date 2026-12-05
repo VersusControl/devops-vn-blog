@@ -1,0 +1,30 @@
+# Prometheus alerting rules for CPU pressure (PSI), from the kubelet's cAdvisor metrics.
+# rate(container_pressure_cpu_waiting_seconds_total[5m]) is the share of time (0 to 1)
+# that tasks in the container waited for CPU. 0.25 means they waited a quarter of the time.
+groups:
+- name: cpu-pressure
+  rules:
+  - alert: ContainerCPUPressureHigh
+    expr: |
+      sum by (namespace, pod, container) (
+        rate(container_pressure_cpu_waiting_seconds_total{container!=""}[5m])
+      ) > 0.25
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: "{{ $labels.namespace }}/{{ $labels.pod }} waits for CPU {{ $value | humanizePercentage }} of the time"
+      description: "Check whether the container is throttled by its CPU limit, or competes for CPU on a busy node."
+
+  - alert: ContainerCPUThrottled
+    # More than half of the CFS periods were throttled: the pod is held back by its own CPU limit.
+    expr: |
+      sum by (namespace, pod, container) (rate(container_cpu_cfs_throttled_periods_total{container!=""}[5m]))
+        /
+      sum by (namespace, pod, container) (rate(container_cpu_cfs_periods_total{container!=""}[5m]))
+        > 0.5
+    for: 10m
+    labels:
+      severity: info
+    annotations:
+      summary: "{{ $labels.namespace }}/{{ $labels.pod }} is throttled by its CPU limit"

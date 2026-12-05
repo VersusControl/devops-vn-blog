@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-label="CPU usage versus CPU pressure on a Kubernetes worker node with 2 CPUs, in three lab runs. Run A, 1 Pod with 2 busy loops: kubectl top shows 2000m, PSI pressure 10%, nothing waits, the work fits. Run B, 3 Pods with 6 loops: kubectl top still shows 2000m, the same as Run A, but 4 loops wait and pressure is 97%; Pods use 600 to 700m each at 64 to 80% pressure. Run C, 1 Pod with a 500m CPU limit: usage 530m on mostly idle CPUs, yet pressure is 76% and 2,388 of 2,395 periods are throttled. The kubelet exports the metric container_pressure_cpu_waiting_seconds_total; read usage and pressure together.">
+<title>CPU usage vs CPU pressure (PSI): same kubectl top, very different waiting</title>
+<rect x="0.0" y="0.0" width="1600.0" height="840.0" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<rect x="16.0" y="16.0" width="1568.0" height="808.0" rx="0" fill="none" stroke="#c9d1db" stroke-width="1.5"/>
+<text x="800.0" y="84.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="700" fill="#1d2430" text-anchor="middle">CPU Usage vs CPU Pressure (PSI)</text>
+<rect x="326.1" y="100.0" width="947.7" height="4.0" rx="0" fill="#1d2430" stroke="none" stroke-width="1.5"/>
+<rect x="64.0" y="128.0" width="1472.0" height="502.0" rx="6" fill="#eceff3" stroke="#aab4bf" stroke-width="1.5"/>
+<polygon points="110.0,138.0 129.1,149.0 129.1,171.0 110.0,182.0 90.9,171.0 90.9,149.0" fill="#326ce5"/>
+<circle cx="110" cy="160" r="8" fill="none" stroke="#ffffff" stroke-width="3"/>
+<line x1="110.0" y1="152.0" x2="110.0" y2="145.0" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="116.3" y1="155.0" x2="121.7" y2="150.6" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="117.8" y1="161.8" x2="124.6" y2="163.3" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="113.5" y1="167.2" x2="116.5" y2="173.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="106.5" y1="167.2" x2="103.5" y2="173.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="102.2" y1="161.8" x2="95.4" y2="163.3" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="103.7" y1="155.0" x2="98.3" y2="150.6" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<text x="144.0" y="170.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#1d2430" text-anchor="start">Worker node</text>
+<text x="316.4" y="170.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#4a5563" text-anchor="start">2 CPUs, kubelet reports PSI</text>
+<rect x="88.0" y="192.0" width="444.0" height="416.0" rx="6" fill="#e8f6ee" stroke="#93cfae" stroke-width="1.5"/>
+<text x="112.0" y="236.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#1d2430" text-anchor="start">Run A</text>
+<rect x="405.0" y="212.0" width="103.0" height="34.0" rx="17" fill="#1e8a57" stroke="none" stroke-width="1.5"/>
+<text x="456.5" y="235.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">work fits</text>
+<text x="112.0" y="268.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#4a5563" text-anchor="start">1 Pod, 2 busy loops</text>
+<line x1="134.0" y1="289.0" x2="134.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="134.0" y1="352.0" x2="134.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="113.0" y1="310.0" x2="120.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="176.0" y1="310.0" x2="183.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="148.0" y1="289.0" x2="148.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="148.0" y1="352.0" x2="148.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="113.0" y1="324.0" x2="120.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="176.0" y1="324.0" x2="183.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="162.0" y1="289.0" x2="162.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="162.0" y1="352.0" x2="162.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="113.0" y1="338.0" x2="120.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="176.0" y1="338.0" x2="183.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<rect x="120.0" y="296.0" width="56.0" height="56.0" rx="8" fill="#ffffff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="148.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 148.0 316.0 A 8 8 0 1 1 140.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="135.5,325.0 144.5,325.0 140.0,318.5" fill="#ffffff"/>
+<line x1="220.0" y1="289.0" x2="220.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="220.0" y1="352.0" x2="220.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="199.0" y1="310.0" x2="206.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="262.0" y1="310.0" x2="269.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="234.0" y1="289.0" x2="234.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="234.0" y1="352.0" x2="234.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="199.0" y1="324.0" x2="206.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="262.0" y1="324.0" x2="269.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="248.0" y1="289.0" x2="248.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="248.0" y1="352.0" x2="248.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="199.0" y1="338.0" x2="206.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="262.0" y1="338.0" x2="269.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<rect x="206.0" y="296.0" width="56.0" height="56.0" rx="8" fill="#ffffff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="234.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 234.0 316.0 A 8 8 0 1 1 226.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="221.5,325.0 230.5,325.0 226.0,318.5" fill="#ffffff"/>
+<text x="191.0" y="388.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="middle">2 running</text>
+<rect x="292.0" y="294.0" width="216.0" height="60.0" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="400.0" y="330.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8a96a3" text-anchor="middle">empty</text>
+<text x="400.0" y="388.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="middle">waiting: none</text>
+<text x="112.0" y="424.0" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#1d2430" text-anchor="start">kubectl top</text>
+<text x="508.0" y="425.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#1d2430" text-anchor="end">2000m</text>
+<rect x="112.0" y="436.0" width="396.0" height="26.0" rx="6" fill="#ffffff" stroke="#aab4bf" stroke-width="1.5"/>
+<rect x="112.0" y="436.0" width="396.0" height="26.0" rx="6" fill="#326ce5" stroke="none" stroke-width="1.5"/>
+<text x="112.0" y="520.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#1d2430" text-anchor="start">PSI pressure</text>
+<text x="508.0" y="521.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#1d2430" text-anchor="end">10%</text>
+<rect x="112.0" y="532.0" width="396.0" height="26.0" rx="6" fill="#ffffff" stroke="#aab4bf" stroke-width="1.5"/>
+<rect x="112.0" y="532.0" width="39.6" height="26.0" rx="6" fill="#2e9d63" stroke="none" stroke-width="1.5"/>
+<text x="112.0" y="588.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="start">Pod pressure 1%</text>
+<rect x="578.0" y="192.0" width="444.0" height="416.0" rx="6" fill="#fdebe3" stroke="#eba98c" stroke-width="1.5"/>
+<text x="602.0" y="236.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#1d2430" text-anchor="start">Run B</text>
+<rect x="901.0" y="212.0" width="97.0" height="34.0" rx="17" fill="#d1344b" stroke="none" stroke-width="1.5"/>
+<text x="949.5" y="235.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">starving</text>
+<text x="602.0" y="268.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#4a5563" text-anchor="start">3 Pods, 6 busy loops</text>
+<line x1="624.0" y1="289.0" x2="624.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="624.0" y1="352.0" x2="624.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="603.0" y1="310.0" x2="610.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="666.0" y1="310.0" x2="673.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="638.0" y1="289.0" x2="638.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="638.0" y1="352.0" x2="638.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="603.0" y1="324.0" x2="610.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="666.0" y1="324.0" x2="673.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="652.0" y1="289.0" x2="652.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="652.0" y1="352.0" x2="652.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="603.0" y1="338.0" x2="610.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="666.0" y1="338.0" x2="673.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<rect x="610.0" y="296.0" width="56.0" height="56.0" rx="8" fill="#ffffff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="638.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 638.0 316.0 A 8 8 0 1 1 630.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="625.5,325.0 634.5,325.0 630.0,318.5" fill="#ffffff"/>
+<line x1="710.0" y1="289.0" x2="710.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="710.0" y1="352.0" x2="710.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="689.0" y1="310.0" x2="696.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="752.0" y1="310.0" x2="759.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="724.0" y1="289.0" x2="724.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="724.0" y1="352.0" x2="724.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="689.0" y1="324.0" x2="696.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="752.0" y1="324.0" x2="759.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="738.0" y1="289.0" x2="738.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="738.0" y1="352.0" x2="738.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="689.0" y1="338.0" x2="696.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="752.0" y1="338.0" x2="759.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<rect x="696.0" y="296.0" width="56.0" height="56.0" rx="8" fill="#ffffff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="724.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 724.0 316.0 A 8 8 0 1 1 716.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="711.5,325.0 720.5,325.0 716.0,318.5" fill="#ffffff"/>
+<text x="681.0" y="388.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="middle">2 running</text>
+<rect x="782.0" y="294.0" width="216.0" height="60.0" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<circle cx="824.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 824.0 316.0 A 8 8 0 1 1 816.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="811.5,325.0 820.5,325.0 816.0,318.5" fill="#ffffff"/>
+<circle cx="868.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 868.0 316.0 A 8 8 0 1 1 860.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="855.5,325.0 864.5,325.0 860.0,318.5" fill="#ffffff"/>
+<circle cx="912.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 912.0 316.0 A 8 8 0 1 1 904.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="899.5,325.0 908.5,325.0 904.0,318.5" fill="#ffffff"/>
+<circle cx="956.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 956.0 316.0 A 8 8 0 1 1 948.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="943.5,325.0 952.5,325.0 948.0,318.5" fill="#ffffff"/>
+<text x="890.0" y="388.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="middle">waiting: 4 loops</text>
+<text x="602.0" y="424.0" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#1d2430" text-anchor="start">kubectl top</text>
+<text x="998.0" y="425.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#1d2430" text-anchor="end">2000m</text>
+<rect x="602.0" y="436.0" width="396.0" height="26.0" rx="6" fill="#ffffff" stroke="#aab4bf" stroke-width="1.5"/>
+<rect x="602.0" y="436.0" width="396.0" height="26.0" rx="6" fill="#326ce5" stroke="none" stroke-width="1.5"/>
+<text x="602.0" y="520.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#1d2430" text-anchor="start">PSI pressure</text>
+<text x="998.0" y="521.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#1d2430" text-anchor="end">97%</text>
+<rect x="602.0" y="532.0" width="396.0" height="26.0" rx="6" fill="#ffffff" stroke="#aab4bf" stroke-width="1.5"/>
+<rect x="602.0" y="532.0" width="384.1" height="26.0" rx="6" fill="#d1344b" stroke="none" stroke-width="1.5"/>
+<text x="602.0" y="588.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="start">Pods 600–700m, pressure 64–80%</text>
+<rect x="1068.0" y="192.0" width="444.0" height="416.0" rx="6" fill="#efeafa" stroke="#b3a1dc" stroke-width="1.5"/>
+<text x="1092.0" y="236.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#1d2430" text-anchor="start">Run C</text>
+<rect x="1386.7" y="212.0" width="101.3" height="34.0" rx="17" fill="#b8560f" stroke="none" stroke-width="1.5"/>
+<text x="1437.3" y="235.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">throttled</text>
+<text x="1092.0" y="268.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#4a5563" text-anchor="start">1 Pod, 2 loops, 500m limit</text>
+<line x1="1114.0" y1="289.0" x2="1114.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1114.0" y1="352.0" x2="1114.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1093.0" y1="310.0" x2="1100.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1156.0" y1="310.0" x2="1163.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1128.0" y1="289.0" x2="1128.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1128.0" y1="352.0" x2="1128.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1093.0" y1="324.0" x2="1100.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1156.0" y1="324.0" x2="1163.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1142.0" y1="289.0" x2="1142.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1142.0" y1="352.0" x2="1142.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1093.0" y1="338.0" x2="1100.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1156.0" y1="338.0" x2="1163.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<rect x="1100.0" y="296.0" width="56.0" height="56.0" rx="8" fill="#ffffff" stroke="#1d2430" stroke-width="2"/>
+<text x="1128.0" y="330.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#4a5563" text-anchor="middle">idle</text>
+<line x1="1200.0" y1="289.0" x2="1200.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1200.0" y1="352.0" x2="1200.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1179.0" y1="310.0" x2="1186.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1242.0" y1="310.0" x2="1249.0" y2="310.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1214.0" y1="289.0" x2="1214.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1214.0" y1="352.0" x2="1214.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1179.0" y1="324.0" x2="1186.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1242.0" y1="324.0" x2="1249.0" y2="324.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1228.0" y1="289.0" x2="1228.0" y2="296.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1228.0" y1="352.0" x2="1228.0" y2="359.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1179.0" y1="338.0" x2="1186.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<line x1="1242.0" y1="338.0" x2="1249.0" y2="338.0" stroke="#1d2430" stroke-width="2" stroke-linecap="butt"/>
+<rect x="1186.0" y="296.0" width="56.0" height="56.0" rx="8" fill="#ffffff" stroke="#1d2430" stroke-width="2"/>
+<text x="1214.0" y="330.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#4a5563" text-anchor="middle">idle</text>
+<text x="1171.0" y="388.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="middle">mostly idle</text>
+<rect x="1272.0" y="294.0" width="216.0" height="60.0" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<circle cx="1358.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 1358.0 316.0 A 8 8 0 1 1 1350.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="1345.5,325.0 1354.5,325.0 1350.0,318.5" fill="#ffffff"/>
+<circle cx="1402.0" cy="324.0" r="17" fill="#326ce5"/>
+<path d="M 1402.0 316.0 A 8 8 0 1 1 1394.0 324.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="1389.5,325.0 1398.5,325.0 1394.0,318.5" fill="#ffffff"/>
+<text x="1380.0" y="388.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="middle">paused: 2 loops</text>
+<text x="1092.0" y="424.0" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#1d2430" text-anchor="start">kubectl top</text>
+<text x="1488.0" y="425.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#1d2430" text-anchor="end">530m</text>
+<rect x="1092.0" y="436.0" width="396.0" height="26.0" rx="6" fill="#ffffff" stroke="#aab4bf" stroke-width="1.5"/>
+<rect x="1092.0" y="436.0" width="104.9" height="26.0" rx="6" fill="#326ce5" stroke="none" stroke-width="1.5"/>
+<line x1="1191.0" y1="430.0" x2="1191.0" y2="470.0" stroke="#1d2430" stroke-width="3" stroke-linecap="butt"/>
+<text x="1199.0" y="488.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#1d2430" text-anchor="start">500m limit</text>
+<text x="1092.0" y="520.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#1d2430" text-anchor="start">PSI pressure</text>
+<text x="1488.0" y="521.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#1d2430" text-anchor="end">76%</text>
+<rect x="1092.0" y="532.0" width="396.0" height="26.0" rx="6" fill="#ffffff" stroke="#aab4bf" stroke-width="1.5"/>
+<rect x="1092.0" y="532.0" width="301.0" height="26.0" rx="6" fill="#e67e22" stroke="none" stroke-width="1.5"/>
+<text x="1092.0" y="588.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="start">2,388 of 2,395 periods throttled</text>
+<circle cx="555.0" cy="449.0" r="17" fill="#ffffff" stroke="#1d2430" stroke-width="2"/>
+<line x1="548.0" y1="445.0" x2="562.0" y2="445.0" stroke="#1d2430" stroke-width="3" stroke-linecap="butt"/>
+<line x1="548.0" y1="453.0" x2="562.0" y2="453.0" stroke="#1d2430" stroke-width="3" stroke-linecap="butt"/>
+<line x1="800.0" y1="630.0" x2="800.0" y2="664.0" stroke="#1d2430" stroke-width="2.5" stroke-linecap="butt"/>
+<polygon points="792.0,663.0 808.0,663.0 800.0,680.0" fill="#1d2430"/>
+<text x="814.0" y="664.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#4a5563" text-anchor="start">kubelet exports</text>
+<rect x="172.0" y="688.0" width="1256.0" height="88.0" rx="6" fill="#fdf5e1" stroke="#e3cf96" stroke-width="1.5"/>
+<path d="M 196 740 A 28 28 0 0 1 252 740" fill="none" stroke="#e6522c" stroke-width="7" stroke-linecap="round"/>
+<line x1="224.0" y1="740.0" x2="239.0" y2="721.0" stroke="#1d2430" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="224" cy="740" r="5" fill="#1d2430"/>
+<text x="272.0" y="742.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#1d2430" text-anchor="start">Read usage and pressure together</text>
+<rect x="841.9" y="708.0" width="562.1" height="48.0" rx="8" fill="#ffffff" stroke="#e3cf96" stroke-width="1.5"/>
+<text x="857.9" y="739.0" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#1d2430" text-anchor="start">container_pressure_cpu_waiting_seconds_total</text>
+<svg x="64" y="704" width="72" height="72" viewBox="0 0 375 374.999991"><defs><g/><clipPath id="dvi-274bc868f1"><rect x="0" width="256" y="0" height="207"/></clipPath><clipPath id="dvi-39212e69f5"><path d="M 20.160156 166.308594 L 354.839844 166.308594 L 354.839844 206.523438 L 20.160156 206.523438 Z M 20.160156 166.308594 " clip-rule="nonzero"/></clipPath><clipPath id="dvi-9d392dbbdf"><path d="M 0.160156 0.308594 L 334.839844 0.308594 L 334.839844 40.523438 L 0.160156 40.523438 Z M 0.160156 0.308594 " clip-rule="nonzero"/></clipPath><clipPath id="dvi-4aaa938553"><rect x="0" width="335" y="0" height="41"/></clipPath></defs><rect x="-37.5" width="450" fill="#ffffff" y="-37.499999" height="449.999989" fill-opacity="1"/><rect x="-37.5" width="450" fill="#f2fbfa" y="-37.499999" height="449.999989" fill-opacity="1"/><g transform="matrix(1, 0, 0, 1, 55, 107)"><g clip-path="url(#dvi-274bc868f1)"><g fill="#5585ad" fill-opacity="1"><g transform="translate(0.83704, 152.616185)"><g><path d="M 8.859375 -141.65625 L 44.796875 -141.65625 C 45.035156 -138.707031 45.300781 -136.195312 45.59375 -134.125 C 45.894531 -132.0625 46.3125 -130 46.84375 -127.9375 C 47.375 -125.875 48.050781 -123.425781 48.875 -120.59375 L 80.578125 -6.203125 L 112.265625 -122.359375 C 113.210938 -125.785156 114.007812 -128.828125 114.65625 -131.484375 C 115.300781 -134.140625 115.800781 -137.53125 116.15625 -141.65625 L 123.0625 -141.65625 C 120.820312 -137.289062 119.316406 -133.835938 118.546875 -131.296875 C 117.785156 -128.765625 116.929688 -125.84375 115.984375 -122.53125 L 85.890625 -12.578125 C 85.296875 -10.097656 84.9375 -8.03125 84.8125 -6.375 C 84.695312 -4.71875 85.054688 -2.59375 85.890625 0 L 50.46875 0 L 17.171875 -120.59375 C 15.878906 -125.3125 14.640625 -129.113281 13.453125 -132 C 12.273438 -134.894531 10.742188 -138.113281 8.859375 -141.65625 Z M 8.859375 -141.65625 "/></g></g></g><g fill="#5585ad" fill-opacity="1"><g transform="translate(123.900269, 152.616185)"><g><path d="M 12.390625 0 C 12.867188 -4.488281 13.253906 -8.5625 13.546875 -12.21875 C 13.835938 -15.875 14.039062 -19.707031 14.15625 -23.71875 C 14.28125 -27.738281 14.34375 -32.460938 14.34375 -37.890625 L 14.34375 -103.765625 C 14.34375 -109.316406 14.28125 -114.066406 14.15625 -118.015625 C 14.039062 -121.972656 13.835938 -125.78125 13.546875 -129.4375 C 13.253906 -133.101562 12.867188 -137.175781 12.390625 -141.65625 L 48.171875 -141.65625 L 122 -8.140625 L 122.71875 -7.96875 L 122.71875 -103.765625 C 122.71875 -109.316406 122.65625 -114.066406 122.53125 -118.015625 C 122.414062 -121.972656 122.238281 -125.78125 122 -129.4375 C 121.769531 -133.101562 121.414062 -137.175781 120.9375 -141.65625 L 127.84375 -141.65625 C 127.488281 -137.175781 127.164062 -133.101562 126.875 -129.4375 C 126.582031 -125.78125 126.375 -121.972656 126.25 -118.015625 C 126.132812 -114.066406 126.078125 -109.316406 126.078125 -103.765625 L 126.078125 -37.890625 C 126.078125 -32.460938 126.132812 -27.738281 126.25 -23.71875 C 126.375 -19.707031 126.582031 -15.875 126.875 -12.21875 C 127.164062 -8.5625 127.488281 -4.488281 127.84375 0 L 92.25 0 L 18.234375 -133.515625 L 17.53125 -133.6875 L 17.53125 -37.890625 C 17.53125 -32.460938 17.585938 -27.738281 17.703125 -23.71875 C 17.828125 -19.707031 18.035156 -15.875 18.328125 -12.21875 C 18.617188 -8.5625 19.003906 -4.488281 19.484375 0 Z M 12.390625 0 "/></g></g></g></g></g><g clip-path="url(#dvi-39212e69f5)"><g transform="matrix(1, 0, 0, 1, 20, 166)"><g clip-path="url(#dvi-4aaa938553)"><g clip-path="url(#dvi-9d392dbbdf)"><path fill="#f2fbfa" d="M 0.160156 0.308594 L 334.894531 0.308594 L 334.894531 40.523438 L 0.160156 40.523438 Z M 0.160156 0.308594 " fill-opacity="1" fill-rule="nonzero"/></g></g></g></g><g fill="#5585ad" fill-opacity="1"><g transform="translate(98.854166, 195.41908)"><g><path d="M 2.109375 -16.09375 L 8.71875 -16.09375 C 11.125 -16.09375 13.113281 -15.332031 14.6875 -13.8125 C 16.257812 -12.300781 17.046875 -10.378906 17.046875 -8.046875 C 17.046875 -5.710938 16.253906 -3.785156 14.671875 -2.265625 C 13.097656 -0.753906 11.085938 0 8.640625 0 L 2.109375 0 Z M 4.828125 -13.65625 L 4.828125 -2.4375 L 8.78125 -2.4375 C 10.363281 -2.4375 11.679688 -2.960938 12.734375 -4.015625 C 13.785156 -5.066406 14.3125 -6.40625 14.3125 -8.03125 C 14.3125 -9.65625 13.769531 -11 12.6875 -12.0625 C 11.601562 -13.125 10.265625 -13.65625 8.671875 -13.65625 Z M 4.828125 -13.65625 "/></g></g></g><g fill="#5585ad" fill-opacity="1"><g transform="translate(135.073181, 195.41908)"><g><path d="M 13.609375 -13.65625 L 4.828125 -13.65625 L 4.828125 -9.3125 L 12.703125 -9.3125 L 12.703125 -6.875 L 4.828125 -6.875 L 4.828125 -2.4375 L 13.890625 -2.4375 L 13.890625 0 L 2.109375 0 L 2.109375 -16.09375 L 13.609375 -16.09375 Z M 13.609375 -13.65625 "/></g></g></g><g fill="#5585ad" fill-opacity="1"><g transform="translate(168.556119, 195.41908)"><g><path d="M 9.296875 0 L 6.484375 0 L 0.0625 -16.09375 L 2.984375 -16.09375 L 7.953125 -3.015625 L 12.96875 -16.09375 L 15.796875 -16.09375 Z M 9.296875 0 "/></g></g></g><g fill="#5585ad" fill-opacity="1"><g transform="translate(202.820793, 195.41908)"><g><path d="M 3.234375 -13.828125 C 4.878906 -15.390625 6.90625 -16.171875 9.3125 -16.171875 C 11.71875 -16.171875 13.738281 -15.390625 15.375 -13.828125 C 17.019531 -12.273438 17.84375 -10.347656 17.84375 -8.046875 C 17.84375 -5.742188 17.019531 -3.804688 15.375 -2.234375 C 13.738281 -0.671875 11.71875 0.109375 9.3125 0.109375 C 6.90625 0.109375 4.878906 -0.671875 3.234375 -2.234375 C 1.597656 -3.804688 0.78125 -5.742188 0.78125 -8.046875 C 0.78125 -10.347656 1.597656 -12.273438 3.234375 -13.828125 Z M 9.34375 -13.734375 C 7.75 -13.734375 6.382812 -13.179688 5.25 -12.078125 C 4.113281 -10.984375 3.546875 -9.640625 3.546875 -8.046875 C 3.546875 -6.453125 4.113281 -5.097656 5.25 -3.984375 C 6.394531 -2.878906 7.753906 -2.328125 9.328125 -2.328125 C 10.910156 -2.328125 12.257812 -2.878906 13.375 -3.984375 C 14.5 -5.097656 15.0625 -6.453125 15.0625 -8.046875 C 15.0625 -9.640625 14.5 -10.984375 13.375 -12.078125 C 12.257812 -13.179688 10.914062 -13.734375 9.34375 -13.734375 Z M 9.34375 -13.734375 "/></g></g></g><g fill="#5585ad" fill-opacity="1"><g transform="translate(239.844533, 195.41908)"><g><path d="M 2.109375 -16.09375 L 8.53125 -16.09375 C 10.550781 -16.09375 12.117188 -15.613281 13.234375 -14.65625 C 14.347656 -13.695312 14.90625 -12.347656 14.90625 -10.609375 C 14.90625 -8.773438 14.347656 -7.359375 13.234375 -6.359375 C 12.117188 -5.359375 10.550781 -4.859375 8.53125 -4.859375 L 4.828125 -4.859375 L 4.828125 0 L 2.109375 0 Z M 4.828125 -13.65625 L 4.828125 -7.296875 L 8.421875 -7.296875 C 11.015625 -7.296875 12.3125 -8.375 12.3125 -10.53125 C 12.3125 -12.613281 11.015625 -13.65625 8.421875 -13.65625 Z M 4.828125 -13.65625 "/></g></g></g><g fill="#5585ad" fill-opacity="1"><g transform="translate(273.718333, 195.41908)"><g><path d="M 7.40625 -16.21875 C 9.488281 -16.21875 11.367188 -15.664062 13.046875 -14.5625 L 11.90625 -12.171875 C 10.269531 -13.160156 8.703125 -13.65625 7.203125 -13.65625 C 6.390625 -13.65625 5.75 -13.507812 5.28125 -13.21875 C 4.8125 -12.925781 4.578125 -12.507812 4.578125 -11.96875 C 4.578125 -11.4375 4.789062 -10.984375 5.21875 -10.609375 C 5.644531 -10.234375 6.179688 -9.957031 6.828125 -9.78125 C 7.472656 -9.601562 8.171875 -9.378906 8.921875 -9.109375 C 9.671875 -8.847656 10.367188 -8.566406 11.015625 -8.265625 C 11.660156 -7.960938 12.191406 -7.492188 12.609375 -6.859375 C 13.035156 -6.222656 13.25 -5.453125 13.25 -4.546875 C 13.25 -3.140625 12.679688 -2.015625 11.546875 -1.171875 C 10.421875 -0.328125 8.960938 0.09375 7.171875 0.09375 C 5.953125 0.09375 4.765625 -0.132812 3.609375 -0.59375 C 2.460938 -1.050781 1.457031 -1.675781 0.59375 -2.46875 L 1.765625 -4.8125 C 2.578125 -4.0625 3.46875 -3.484375 4.4375 -3.078125 C 5.414062 -2.671875 6.34375 -2.46875 7.21875 -2.46875 C 8.164062 -2.46875 8.90625 -2.640625 9.4375 -2.984375 C 9.96875 -3.328125 10.234375 -3.804688 10.234375 -4.421875 C 10.234375 -4.972656 10.019531 -5.4375 9.59375 -5.8125 C 9.164062 -6.1875 8.628906 -6.460938 7.984375 -6.640625 C 7.335938 -6.816406 6.640625 -7.03125 5.890625 -7.28125 C 5.140625 -7.53125 4.441406 -7.796875 3.796875 -8.078125 C 3.148438 -8.367188 2.613281 -8.828125 2.1875 -9.453125 C 1.757812 -10.078125 1.546875 -10.835938 1.546875 -11.734375 C 1.546875 -13.097656 2.082031 -14.1875 3.15625 -15 C 4.226562 -15.8125 5.644531 -16.21875 7.40625 -16.21875 Z M 7.40625 -16.21875 "/></g></g></g></svg>
+<rect x="64.0" y="704.0" width="72.0" height="72.0" rx="4" fill="none" stroke="#c9d1db" stroke-width="1.5"/>
+</svg>

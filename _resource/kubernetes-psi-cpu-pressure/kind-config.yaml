@@ -1,0 +1,8 @@
+# Two nodes: the control plane and one worker. setup.sh pins each to its own CPUs.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+- role: control-plane
+  image: kindest/node:v1.37.0
+- role: worker
+  image: kindest/node:v1.37.0
