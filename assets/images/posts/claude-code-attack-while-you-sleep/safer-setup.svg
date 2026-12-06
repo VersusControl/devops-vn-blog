@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="512" viewBox="0 0 760 512" role="img" aria-label="Two safer ways to run Claude Code overnight, side by side. Your machine, for your own repositories and trusted dependencies: Claude Code in auto mode with --permission-mode auto, plus the Bash sandbox (sandbox.enabled true), a strict network allowlist (strictAllowlist true), credential deny rules that hide ~/.aws, ~/.ssh, and .env, the environment scrub CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1, and held session messages (crossSessionInbound hold). Container or VM, for untrusted repositories and dependencies: Claude Code in bypass mode with --dangerously-skip-permissions, a non-root user, a firewall that limits outbound traffic, no home folder mounted, and no real keys inside. Caution: Claude Code&#x27;s own login is inside the container, and a malicious project can take it.">
+<title>A safer overnight setup: auto mode with the sandbox on your machine, or bypass mode in a container</title>
+<rect x="0" y="0" width="760" height="512" rx="0" fill="#ffffff"/>
+<rect x="16" y="20" width="396" height="472" rx="14" fill="#f0f8f3" stroke="#9fceb1" stroke-width="2"/>
+<text x="32" y="48" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="start" letter-spacing="1.5">YOUR MACHINE</text>
+<text x="32" y="70" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">your repos, trusted dependencies</text>
+<rect x="30" y="86" width="368" height="62" rx="12" fill="#dce8f4" stroke="#2b5f9e" stroke-width="2"/>
+<text x="46" y="112" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Claude Code</text>
+<rect x="294.5" y="95" width="91.5" height="24" rx="7" fill="#e2f2e8" stroke="#1e7f4f" stroke-width="1.5"/>
+<text x="340.25" y="112" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="middle">auto mode</text>
+<text x="46" y="134" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#17212b" text-anchor="start">--permission-mode auto</text>
+<rect x="30" y="162" width="368" height="54" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="52" cy="181" r="10" fill="#1e7f4f"/><path d="M 47.5 181 L 51 184.8 L 57 177.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="186" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Bash sandbox</text>
+<text x="72" y="205" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" fill="#17212b">sandbox.enabled: true</tspan></text>
+<rect x="30" y="226" width="368" height="54" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="52" cy="245" r="10" fill="#1e7f4f"/><path d="M 47.5 245 L 51 248.8 L 57 241.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="250" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Strict network allowlist</text>
+<text x="72" y="269" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" fill="#17212b">strictAllowlist: true</tspan></text>
+<rect x="30" y="290" width="368" height="54" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="52" cy="309" r="10" fill="#1e7f4f"/><path d="M 47.5 309 L 51 312.8 L 57 305.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="314" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Credential deny rules</text>
+<text x="72" y="333" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">hides <tspan font-family="Menlo, Consolas, monospace" fill="#17212b">~/.aws</tspan>, <tspan font-family="Menlo, Consolas, monospace" fill="#17212b">~/.ssh</tspan>, <tspan font-family="Menlo, Consolas, monospace" fill="#17212b">.env</tspan></text>
+<rect x="30" y="354" width="368" height="54" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="52" cy="373" r="10" fill="#1e7f4f"/><path d="M 47.5 373 L 51 376.8 L 57 369.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="378" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Env scrub</text>
+<text x="72" y="397" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" fill="#17212b">CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1</tspan></text>
+<rect x="30" y="418" width="368" height="54" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="52" cy="437" r="10" fill="#1e7f4f"/><path d="M 47.5 437 L 51 440.8 L 57 433.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="442" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Held session messages</text>
+<text x="72" y="461" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" fill="#17212b">crossSessionInbound: "hold"</tspan></text>
+<rect x="428" y="20" width="316" height="472" rx="14" fill="#f0f8f3" stroke="#9fceb1" stroke-width="2"/>
+<text x="444" y="48" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="start" letter-spacing="1.5">CONTAINER OR VM</text>
+<text x="444" y="70" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">untrusted repos and dependencies</text>
+<rect x="442" y="86" width="288" height="62" rx="12" fill="#dce8f4" stroke="#2b5f9e" stroke-width="2"/>
+<text x="458" y="112" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Claude Code</text>
+<rect x="608.875" y="95" width="109.125" height="24" rx="7" fill="#fcebee" stroke="#d1344b" stroke-width="1.5"/>
+<text x="663.438" y="112" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="middle">bypass mode</text>
+<text x="458" y="134" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#17212b" text-anchor="start">--dangerously-skip-permissions</text>
+<rect x="442" y="162" width="288" height="54" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="464" cy="181" r="10" fill="#1e7f4f"/><path d="M 459.5 181 L 463 184.8 L 469 177.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="484" y="186" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Non-root user</text>
+<text x="484" y="205" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">Claude Code runs without root</text>
+<rect x="442" y="226" width="288" height="54" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="464" cy="245" r="10" fill="#1e7f4f"/><path d="M 459.5 245 L 463 248.8 L 469 241.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="484" y="250" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Firewall</text>
+<text x="484" y="269" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">limits outbound traffic</text>
+<rect x="442" y="290" width="288" height="54" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="464" cy="309" r="10" fill="#1e7f4f"/><path d="M 459.5 309 L 463 312.8 L 469 305.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="484" y="314" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">No home folder</text>
+<text x="484" y="333" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">your <tspan font-family="Menlo, Consolas, monospace" fill="#17212b">~/.ssh</tspan> stays on the host</text>
+<rect x="442" y="354" width="288" height="54" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="464" cy="373" r="10" fill="#1e7f4f"/><path d="M 459.5 373 L 463 376.8 L 469 369.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="484" y="378" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">No real keys inside</text>
+<text x="484" y="397" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">nothing worth stealing</text>
+<rect x="442" y="418" width="288" height="54" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<circle cx="464" cy="437" r="10" fill="#d1344b"/><path d="M 464 432 L 464 438.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="464" cy="442" r="1.6" fill="#fff"/>
+<text x="484" y="442" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#d1344b" text-anchor="start">Claude Code's login is inside</text>
+<text x="484" y="461" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">a project can take it</text>
+</svg>

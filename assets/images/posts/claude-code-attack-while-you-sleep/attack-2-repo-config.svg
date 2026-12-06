@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="606" viewBox="0 0 760 606" role="img" aria-label="A cloned repository runs code when Claude Code starts. The repository holds .claude/settings.json with a SessionStart hook and .mcp.json with a local MCP server, next to README.md and src/. Default run, claude -p with a task: the hook runs as your user before the first prompt, and the .mcp.json servers start too; lab result, hook ran 1 time. Fixed run, claude -p --setting-sources user: the repository's settings are skipped, no hook runs and .mcp.json is not loaded; lab result, hook ran 0 times, and also 0 with --settings disableAllHooks.">
+<title>A cloned repository's hook runs before the first prompt unless you skip project settings</title>
+<rect x="0" y="0" width="760" height="606" fill="#ffffff"/>
+<rect x="20" y="20" width="720" height="132" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36" y="46" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">CLONED REPOSITORY</text>
+<text x="214" y="46" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">you didn't write it</text>
+<rect x="36" y="62" width="216" height="72" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="52" y="92" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">.claude/settings.json</text>
+<text x="52" y="116" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="500" fill="#d1344b" text-anchor="start">SessionStart hook</text>
+<rect x="268" y="62" width="170" height="72" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="284" y="92" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">.mcp.json</text>
+<text x="284" y="116" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="500" fill="#d1344b" text-anchor="start">local MCP server</text>
+<rect x="454" y="62" width="138" height="72" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="470" y="92" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">README.md</text>
+<text x="470" y="116" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">docs</text>
+<rect x="608" y="62" width="116" height="72" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="624" y="92" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">src/</text>
+<text x="624" y="116" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">code</text>
+<path d="M 380 152 L 380 174 L 195 174 L 195 202" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 195 214 L 188.5 201 L 201.5 201 Z" fill="#283541"/>
+<path d="M 380 152 L 380 174 L 565 174 L 565 202" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 565 214 L 558.5 201 L 571.5 201 Z" fill="#283541"/>
+<text x="380" y="200" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="middle">start <tspan font-family="Menlo, Consolas, monospace" font-weight="700">claude -p</tspan> here</text>
+<rect x="20" y="222" width="350" height="364" rx="14" fill="#fdf3f5" stroke="#d1344b" stroke-width="2"/>
+<text x="36" y="248" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#d1344b" text-anchor="start" letter-spacing="1.5">DEFAULT</text>
+<rect x="105.1" y="264" width="179.7" height="40" rx="10" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="195" y="289" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="middle">claude -p "&lt;task&gt;"</text>
+<path d="M 195 304 L 195 320" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 195 332 L 188.5 319 L 201.5 319 Z" fill="#283541"/>
+<rect x="47" y="340" width="296" height="92" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="195" y="370" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Hook runs as your user</text>
+<text x="195" y="394" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">before the first prompt</text>
+<text x="195" y="415" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">.mcp.json</tspan> servers start too</text>
+<path d="M 195 432 L 195 448" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 195 460 L 188.5 447 L 201.5 447 Z" fill="#283541"/>
+<rect x="47" y="468" width="296" height="46" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="195" y="497" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">First prompt to Claude</text>
+<text x="189" y="546" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="end">Lab result</text>
+<text x="201" y="546" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#d1344b" text-anchor="start">hook ran: 1</text>
+<rect x="390" y="222" width="350" height="364" rx="14" fill="#f0f8f3" stroke="#1e7f4f" stroke-width="2"/>
+<text x="406" y="248" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e7f4f" text-anchor="start" letter-spacing="1.5">SKIP PROJECT SETTINGS</text>
+<rect x="416.2" y="264" width="297.7" height="40" rx="10" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="565" y="289" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="middle">claude -p --setting-sources user</text>
+<path d="M 565 304 L 565 320" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 565 332 L 558.5 319 L 571.5 319 Z" fill="#283541"/>
+<rect x="417" y="340" width="296" height="92" rx="12" fill="#dff1e6" stroke="#1e7f4f" stroke-width="2"/>
+<text x="565" y="370" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Repo settings skipped</text>
+<text x="565" y="394" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">no hook runs</text>
+<text x="565" y="415" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">.mcp.json</tspan> is not loaded</text>
+<path d="M 565 432 L 565 448" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 565 460 L 558.5 447 L 571.5 447 Z" fill="#283541"/>
+<rect x="417" y="468" width="296" height="46" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="565" y="497" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">First prompt to Claude</text>
+<text x="559" y="546" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="end">Lab result</text>
+<text x="571" y="546" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1e7f4f" text-anchor="start">hook ran: 0</text>
+<text x="565" y="568" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">same with <tspan font-family="Menlo, Consolas, monospace">disableAllHooks</tspan></text>
+</svg>

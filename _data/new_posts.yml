@@ -1,6 +1,12 @@
 # Latest posts shown on the home page. All entries link to translated
 # English posts. Update as new folders are translated.
 
+- title: "How Hackers Can Attack Your Computer Through Claude Code While You Sleep"
+  subtitle: "Six ways an attacker can turn an unattended Claude Code session in bypass mode into access to your computer, and the setting that closes each one."
+  category: "Security · Claude Code"
+  image: /assets/images/posts/claude-code-attack-while-you-sleep/cover.svg
+  url: /claude-code-attack-while-you-sleep/
+
 - title: "How One Trailing Slash Can Skip Your Spring Boot Security Rule"
   subtitle: "How a slash at the end of one Actuator setting leaves an endpoint public in Spring Boot (CVE-2026-59414), how to check your apps, and three ways to fix it."
   category: "Security · Spring Boot"
@@ -42,12 +48,6 @@
   category: Kubernetes
   image: /assets/images/posts/kubernetes-gateway-api-dns-to-pod/cover.svg
   url: /kubernetes-gateway-api-dns-to-pod/
-
-- title: "Docker BuildKit"
-  subtitle: "Use BuildKit cache and secret mounts for faster rebuilds without baking credentials into images."
-  category: Docker
-  image: /assets/images/posts/docker-advanced-01-buildkit/cover.svg
-  url: /docker-advanced-01-buildkit/
 
 - title: "What Is Kubernetes?"
   subtitle: "Meet the container orchestrator and the problems it was built to solve."

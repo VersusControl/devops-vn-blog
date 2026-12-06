@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="536" viewBox="0 0 760 536" role="img" aria-label="Allowed domains: github.com and registry.npmjs.org, checked by the sandbox proxy. Sandbox in bypass mode with strictAllowlist false: a sandboxed Bash command sends data to the proxy, the host attacker.example is not on the list, and the proxy allows it without a prompt, so attacker.example receives your data. Sandbox in any mode with strictAllowlist true: the proxy refuses the connection and attacker.example is never reached. Outside the sandbox: Claude&#x27;s WebFetch tool does not use the proxy allowlist; permission rules decide which web hosts it reaches.">
+<title>The sandbox proxy blocks attacker.example only with strictAllowlist on</title>
+<rect x="0" y="0" width="760" height="536" fill="#ffffff"/>
+<rect x="20" y="20" width="720" height="64" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36" y="56.5" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">ALLOWED DOMAINS</text>
+<rect x="205.71875" y="37.0" width="100.28125" height="30" rx="8" fill="#ffffff" stroke="#1e7f4f" stroke-width="1.5"/>
+<text x="255.859375" y="56.5" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="middle">github.com</text>
+<rect x="316.0" y="37.0" width="162.90625" height="30" rx="8" fill="#ffffff" stroke="#1e7f4f" stroke-width="1.5"/>
+<text x="397.453125" y="56.5" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="middle">registry.npmjs.org</text>
+<text x="496.90625" y="57.0" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">checked by the sandbox proxy</text>
+<rect x="20" y="104" width="720" height="124" rx="14" fill="#fdf3f5" stroke="#eab3bc" stroke-width="2"/>
+<text x="36" y="132" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#d1344b" text-anchor="start" letter-spacing="1.5">SANDBOX IN BYPASS MODE</text>
+<text x="263.640625" y="132" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">&quot;strictAllowlist&quot;: false</text>
+<rect x="36" y="148" width="164" height="60" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="52" y="174" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Bash command</text>
+<text x="52" y="195" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">sends your data</text>
+<rect x="260" y="148" width="200" height="60" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="276" y="174" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Sandbox proxy</text>
+<text x="276" y="195" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">host not on the list</text>
+<path d="M 200 178 L 240 178" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 252 178 L 239 184.5 L 239 171.5 Z" fill="#283541"/>
+<text x="230.0" y="166.0" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="middle">data</text>
+<rect x="548" y="148" width="176" height="60" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="564" y="174" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">attacker.example</text>
+<text x="564" y="195" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#d1344b" text-anchor="start">receives your data</text>
+<path d="M 460 178 L 528 178" fill="none" stroke="#d1344b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 540 178 L 527 184.5 L 527 171.5 Z" fill="#d1344b"/>
+<text x="504.0" y="166.0" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="middle">allowed</text>
+<rect x="20" y="248" width="720" height="124" rx="14" fill="#f0f8f3" stroke="#9fceb1" stroke-width="2"/>
+<text x="36" y="276" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e7f4f" text-anchor="start" letter-spacing="1.5">SANDBOX IN ANY MODE</text>
+<text x="235.046875" y="276" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">&quot;strictAllowlist&quot;: true</text>
+<rect x="36" y="292" width="164" height="60" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="52" y="318" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Bash command</text>
+<text x="52" y="339" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">sends your data</text>
+<rect x="260" y="292" width="200" height="60" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="276" y="318" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Sandbox proxy</text>
+<text x="276" y="339" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">host not on the list</text>
+<path d="M 200 322 L 240 322" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 252 322 L 239 328.5 L 239 315.5 Z" fill="#283541"/>
+<text x="230.0" y="310.0" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="middle">data</text>
+<rect x="548" y="292" width="176" height="60" rx="12" fill="#ffffff" stroke="#8a99a8" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="564" y="318" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#526579" text-anchor="start">attacker.example</text>
+<text x="564" y="339" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">never reached</text>
+<path d="M 460 322 L 538 322" fill="none" stroke="#1e7f4f" stroke-width="2.5"/>
+<path d="M 538 333 L 538 311" fill="none" stroke="#1e7f4f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="496.0" y="310.0" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="middle">refused</text>
+<rect x="20" y="392" width="720" height="124" rx="14" fill="#edf2f6" stroke="#aab9c7" stroke-width="2"/>
+<text x="36" y="420" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.5">OUTSIDE THE SANDBOX</text>
+<text x="234.796875" y="420" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">the proxy allowlist does not apply</text>
+<rect x="36" y="436" width="164" height="60" rx="12" fill="#dce8f4" stroke="#2b5f9e" stroke-width="2"/>
+<text x="52" y="462" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">WebFetch</text>
+<text x="52" y="483" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">Claude&#x27;s web tool</text>
+<rect x="260" y="436" width="200" height="60" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="276" y="462" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Permission rules</text>
+<text x="276" y="483" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">allow, ask, or deny</text>
+<rect x="548" y="436" width="176" height="60" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="564" y="462" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Web host</text>
+<text x="564" y="483" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">if the rules allow</text>
+<path d="M 200 466 L 240 466" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 252 466 L 239 472.5 L 239 459.5 Z" fill="#283541"/>
+<path d="M 460 466 L 528 466" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 540 466 L 527 472.5 L 527 459.5 Z" fill="#283541"/>
+</svg>

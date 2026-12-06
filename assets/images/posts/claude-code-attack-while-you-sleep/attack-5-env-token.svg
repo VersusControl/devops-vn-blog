@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="668" viewBox="0 0 760 668" role="img" aria-label="Two lanes. Default: a Claude Code session in bypass mode exports CLAUDE_CODE_MESSAGING_TOKEN to its child processes, a test runner, an npm script, and a headless browser. A malicious process running as the same user reads the token from a child&#x27;s environment, then posts a message with the token to the session&#x27;s inbox socket, and the session delivers it as its own with no hold. Lab result: token 1, socket 1. Fixed: with CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 and crossSessionInbound set to hold, the children have no token, the malicious process finds none, and its message is held until you approve it. Lab result: token 0, socket 1.">
+<title>The messaging token in child processes, by default and with the scrub on</title>
+<rect x="0" y="0" width="760" height="668" fill="#ffffff"/>
+<rect x="20" y="20" width="720" height="304" rx="14" fill="#fdf3f5" stroke="#eab3bc" stroke-width="2"/>
+<text x="36" y="48" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#d1344b" text-anchor="start" letter-spacing="1.5">DEFAULT</text>
+<text x="119.03125" y="48" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">every child process inherits the token</text>
+<rect x="36" y="68" width="200" height="132" rx="12" fill="#dce8f4" stroke="#2b5f9e" stroke-width="2"/>
+<text x="52" y="96" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Claude Code</text>
+<text x="52" y="117" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">session, bypass mode</text>
+<rect x="52" y="148" width="168" height="36" rx="10" fill="#ffffff" stroke="#283541" stroke-width="1.5"/>
+<text x="136.0" y="171" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="middle">inbox socket</text>
+<rect x="296" y="68" width="260" height="38" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="310" y="92" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">test runner</text>
+<rect x="451.71875" y="75" width="94.28125" height="24" rx="7" fill="#fcebee" stroke="#d1344b" stroke-width="1.5"/>
+<text x="498.859375" y="91.5" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#d1344b" text-anchor="middle">TOKEN=••••</text>
+<path d="M 236 87 L 276 87" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 288 87 L 275 93.5 L 275 80.5 Z" fill="#283541"/>
+<rect x="296" y="115" width="260" height="38" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="310" y="139" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">npm script</text>
+<rect x="451.71875" y="122" width="94.28125" height="24" rx="7" fill="#fcebee" stroke="#d1344b" stroke-width="1.5"/>
+<text x="498.859375" y="138.5" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#d1344b" text-anchor="middle">TOKEN=••••</text>
+<path d="M 236 134 L 276 134" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 288 134 L 275 140.5 L 275 127.5 Z" fill="#283541"/>
+<rect x="296" y="162" width="260" height="38" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="310" y="186" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">headless browser</text>
+<rect x="451.71875" y="169" width="94.28125" height="24" rx="7" fill="#fcebee" stroke="#d1344b" stroke-width="1.5"/>
+<text x="498.859375" y="185.5" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#d1344b" text-anchor="middle">TOKEN=••••</text>
+<path d="M 236 181 L 276 181" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 288 181 L 275 187.5 L 275 174.5 Z" fill="#283541"/>
+<rect x="380" y="256" width="160" height="52" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="460.0" y="279" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Malicious process</text>
+<text x="460.0" y="298" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">runs as you</text>
+<path d="M 460 200 L 460 236" fill="none" stroke="#d1344b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 460 248 L 453.5 235 L 466.5 235 Z" fill="#d1344b"/>
+<text x="474.0" y="230" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="start">① reads token</text>
+<path d="M 380 282 L 170 282 L 170 220" fill="none" stroke="#d1344b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 170 208 L 176.5 221 L 163.5 221 Z" fill="#d1344b"/>
+<text x="184" y="272.0" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">② posts message + token</text>
+<text x="158" y="246" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="end">③ delivered</text>
+<text x="158" y="266" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="end">as its own</text>
+<rect x="560" y="256" width="164" height="52" rx="10" fill="#ffffff" stroke="#aab9c7" stroke-width="1.5"/>
+<text x="574" y="277" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">lab result, child env</text>
+<text x="574" y="297" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">TOKEN=<tspan fill="#d1344b">1</tspan> SOCKET=1</text>
+<rect x="20" y="344" width="720" height="304" rx="14" fill="#f0f8f3" stroke="#9fceb1" stroke-width="2"/>
+<text x="36" y="372" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e7f4f" text-anchor="start" letter-spacing="1.5">FIXED</text>
+<text x="96.265625" y="372" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1</text>
+<text x="384.421875" y="372" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#17212b" text-anchor="start">&quot;crossSessionInbound&quot;: &quot;hold&quot;</text>
+<rect x="36" y="392" width="200" height="132" rx="12" fill="#dce8f4" stroke="#2b5f9e" stroke-width="2"/>
+<text x="52" y="420" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="start">Claude Code</text>
+<text x="52" y="441" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="start">session, bypass mode</text>
+<rect x="52" y="472" width="168" height="36" rx="10" fill="#ffffff" stroke="#283541" stroke-width="1.5"/>
+<text x="136.0" y="495" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="middle">inbox socket</text>
+<rect x="296" y="392" width="260" height="38" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="310" y="416" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">test runner</text>
+<rect x="469.4375" y="399" width="76.5625" height="24" rx="7" fill="#e2f2e8" stroke="#1e7f4f" stroke-width="1.5"/>
+<text x="507.71875" y="416" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="middle">no token</text>
+<path d="M 236 411 L 276 411" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 288 411 L 275 417.5 L 275 404.5 Z" fill="#283541"/>
+<rect x="296" y="439" width="260" height="38" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="310" y="463" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">npm script</text>
+<rect x="469.4375" y="446" width="76.5625" height="24" rx="7" fill="#e2f2e8" stroke="#1e7f4f" stroke-width="1.5"/>
+<text x="507.71875" y="463" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="middle">no token</text>
+<path d="M 236 458 L 276 458" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 288 458 L 275 464.5 L 275 451.5 Z" fill="#283541"/>
+<rect x="296" y="486" width="260" height="38" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="310" y="510" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">headless browser</text>
+<rect x="469.4375" y="493" width="76.5625" height="24" rx="7" fill="#e2f2e8" stroke="#1e7f4f" stroke-width="1.5"/>
+<text x="507.71875" y="510" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="middle">no token</text>
+<path d="M 236 505 L 276 505" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 288 505 L 275 511.5 L 275 498.5 Z" fill="#283541"/>
+<rect x="380" y="580" width="160" height="52" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="460.0" y="603" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Malicious process</text>
+<text x="460.0" y="622" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">runs as you</text>
+<path d="M 460 524 L 460 570" fill="none" stroke="#1e7f4f" stroke-width="2.5"/>
+<path d="M 449 570 L 471 570" fill="none" stroke="#1e7f4f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="474.0" y="554" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="start">① finds no token</text>
+<path d="M 380 606 L 170 606 L 170 544" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 170 532 L 176.5 545 L 163.5 545 Z" fill="#283541"/>
+<text x="184" y="596.0" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">② posts message, no token</text>
+<text x="158" y="570" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="end">③ held,</text>
+<text x="158" y="590" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="end">waits for you</text>
+<rect x="560" y="580" width="164" height="52" rx="10" fill="#ffffff" stroke="#aab9c7" stroke-width="1.5"/>
+<text x="574" y="601" font-family="&#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">lab result, child env</text>
+<text x="574" y="621" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#17212b" text-anchor="start">TOKEN=<tspan fill="#1e7f4f">0</tspan> SOCKET=1</text>
+</svg>
