@@ -1,17 +1,17 @@
 # Latest posts shown on the home page. All entries link to translated
 # English posts. Update as new folders are translated.
 
+- title: "Deleting a Leaked Secret from Git Doesn't Remove It"
+  subtitle: "Why a deleted key is still in your repository, how anyone can find it with one command, and the order that fixes the leak: rotate the key first, then clean history only if you need to."
+  category: "Security · Git"
+  image: /assets/images/posts/git-leaked-secret-history/cover.svg
+  url: /git-leaked-secret-history/
+
 - title: "How Hackers Can Attack Your Computer Through Claude Code While You Sleep"
   subtitle: "Six ways an attacker can turn an unattended Claude Code session in bypass mode into access to your computer, and the setting that closes each one."
   category: "Security · Claude Code"
   image: /assets/images/posts/claude-code-attack-while-you-sleep/cover.svg
   url: /claude-code-attack-while-you-sleep/
-
-- title: "How One Trailing Slash Can Skip Your Spring Boot Security Rule"
-  subtitle: "How a slash at the end of one Actuator setting leaves an endpoint public in Spring Boot (CVE-2026-59414), how to check your apps, and three ways to fix it."
-  category: "Security · Spring Boot"
-  image: /assets/images/posts/spring-boot-trailing-slash-security/cover.svg
-  url: /spring-boot-trailing-slash-security/
 
 - title: "kubectl top Can't See Your Pods Waiting for CPU"
   subtitle: "Why CPU usage can look the same while your Pods are starving, how to read CPU pressure (PSI) in Kubernetes, and how to alert on it."
