@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="638" viewBox="0 0 760 638" role="img" aria-label="Two ways to respond to a leaked key. Rewrite only: rewrite history with git filter-repo, and the server's history is clean, but copies made before the fix, the teammate's clone, a fork, and a CI cache, each still hold a working key, so the leak stays open and rotating the key is still required. Rotate first: create a new key, deploy it, and revoke the old one, so the same three copies hold a revoked key that no longer works and the leak is closed. Rewriting history is an optional final step.">
+<title>Rewrite only leaves working keys in old copies; rotating first makes them useless</title>
+<rect x="0" y="0" width="760" height="638" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="20" y="20" width="350" height="598" rx="14" fill="#fdf3f5" stroke="#d1344b" stroke-width="2"/>
+<text x="36" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="start" letter-spacing="1.5">REWRITE ONLY</text>
+<rect x="47" y="58" width="296" height="64" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="195" y="85" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Rewrite history</text>
+<text x="195" y="108" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">git filter-repo</text>
+<path d="M 195 122 L 195 142" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 195 154 L 188.5 141 L 201.5 141 Z" fill="#283541"/>
+<rect x="47" y="162" width="296" height="64" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="195" y="189" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Server history is clean</text>
+<text x="195" y="212" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">a new clone finds nothing</text>
+<text x="195" y="260" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#526579" text-anchor="middle">Copies made before the fix</text>
+<rect x="47" y="272" width="296" height="138" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="65" y="301" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">Teammate's clone</text>
+<text x="325" y="300" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="end">works</text>
+<g><circle cx="251.062" cy="294" r="7" fill="#d1344b"/><circle cx="249.562" cy="294" r="2.6" fill="#ffffff"/><rect x="256.062" y="292" width="18" height="4" fill="#d1344b"/><rect x="266.062" y="294" width="3" height="6" fill="#d1344b"/><rect x="271.062" y="294" width="3" height="7.5" fill="#d1344b"/></g>
+<line x1="61" y1="318" x2="329" y2="318" stroke="#d5dde5" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="65" y="347" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">Fork</text>
+<text x="325" y="346" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="end">works</text>
+<g><circle cx="251.062" cy="340" r="7" fill="#d1344b"/><circle cx="249.562" cy="340" r="2.6" fill="#ffffff"/><rect x="256.062" y="338" width="18" height="4" fill="#d1344b"/><rect x="266.062" y="340" width="3" height="6" fill="#d1344b"/><rect x="271.062" y="340" width="3" height="7.5" fill="#d1344b"/></g>
+<line x1="61" y1="364" x2="329" y2="364" stroke="#d5dde5" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="65" y="393" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">CI cache</text>
+<text x="325" y="392" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="end">works</text>
+<g><circle cx="251.062" cy="386" r="7" fill="#d1344b"/><circle cx="249.562" cy="386" r="2.6" fill="#ffffff"/><rect x="256.062" y="384" width="18" height="4" fill="#d1344b"/><rect x="266.062" y="386" width="3" height="6" fill="#d1344b"/><rect x="271.062" y="386" width="3" height="7.5" fill="#d1344b"/></g>
+<rect x="47" y="430" width="296" height="64" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="195" y="457" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#d1344b" text-anchor="middle">Leak still open</text>
+<text x="195" y="480" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">anyone with a copy can use the key</text>
+<path d="M 195 494 L 195 514" fill="none" stroke="#d1344b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 195 526 L 188.5 513 L 201.5 513 Z" fill="#d1344b"/>
+<rect x="47" y="534" width="296" height="64" rx="12" fill="#ffffff" stroke="#d1344b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="195" y="561" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Rotate the key anyway</text>
+<text x="195" y="584" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">still required</text>
+<rect x="390" y="20" width="350" height="598" rx="14" fill="#f0f8f3" stroke="#1e7f4f" stroke-width="2"/>
+<text x="406" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="start" letter-spacing="1.5">ROTATE FIRST</text>
+<rect x="417" y="58" width="296" height="64" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="565" y="85" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Rotate the key</text>
+<text x="565" y="108" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">new key, deploy, revoke old</text>
+<path d="M 565 122 L 565 142" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 565 154 L 558.5 141 L 571.5 141 Z" fill="#283541"/>
+<rect x="417" y="162" width="296" height="64" rx="12" fill="#dff1e6" stroke="#1e7f4f" stroke-width="2"/>
+<text x="565" y="189" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Old key is revoked</text>
+<text x="565" y="212" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">the provider rejects it</text>
+<text x="565" y="260" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#526579" text-anchor="middle">Copies made before the fix</text>
+<rect x="417" y="272" width="296" height="138" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="435" y="301" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">Teammate's clone</text>
+<text x="695" y="300" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#526579" text-anchor="end">revoked</text>
+<g><circle cx="610.141" cy="294" r="7" fill="#8a99a8"/><circle cx="608.641" cy="294" r="2.6" fill="#ffffff"/><rect x="615.141" y="292" width="18" height="4" fill="#8a99a8"/><rect x="625.141" y="294" width="3" height="6" fill="#8a99a8"/><rect x="630.141" y="294" width="3" height="7.5" fill="#8a99a8"/></g>
+<line x1="601.141" y1="304" x2="635.141" y2="284" stroke="#283541" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="431" y1="318" x2="699" y2="318" stroke="#d5dde5" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="435" y="347" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">Fork</text>
+<text x="695" y="346" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#526579" text-anchor="end">revoked</text>
+<g><circle cx="610.141" cy="340" r="7" fill="#8a99a8"/><circle cx="608.641" cy="340" r="2.6" fill="#ffffff"/><rect x="615.141" y="338" width="18" height="4" fill="#8a99a8"/><rect x="625.141" y="340" width="3" height="6" fill="#8a99a8"/><rect x="630.141" y="340" width="3" height="7.5" fill="#8a99a8"/></g>
+<line x1="601.141" y1="350" x2="635.141" y2="330" stroke="#283541" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="431" y1="364" x2="699" y2="364" stroke="#d5dde5" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="435" y="393" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="start">CI cache</text>
+<text x="695" y="392" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#526579" text-anchor="end">revoked</text>
+<g><circle cx="610.141" cy="386" r="7" fill="#8a99a8"/><circle cx="608.641" cy="386" r="2.6" fill="#ffffff"/><rect x="615.141" y="384" width="18" height="4" fill="#8a99a8"/><rect x="625.141" y="386" width="3" height="6" fill="#8a99a8"/><rect x="630.141" y="386" width="3" height="7.5" fill="#8a99a8"/></g>
+<line x1="601.141" y1="396" x2="635.141" y2="376" stroke="#283541" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="417" y="430" width="296" height="64" rx="12" fill="#dff1e6" stroke="#1e7f4f" stroke-width="2"/>
+<text x="565" y="457" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#1e7f4f" text-anchor="middle">Leak closed</text>
+<text x="565" y="480" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">every copy holds a dead key</text>
+<path d="M 565 494 L 565 514" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 565 526 L 558.5 513 L 571.5 513 Z" fill="#283541"/>
+<rect x="417" y="534" width="296" height="64" rx="12" fill="#ffffff" stroke="#526579" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="565" y="561" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b" text-anchor="middle">Rewrite history</text>
+<text x="565" y="584" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#526579" text-anchor="middle">optional final step</text>
+</svg>
