@@ -1,0 +1,17 @@
+# For the policy dry runs only (kubectl create --dry-run=server): never saved.
+# Names no identity: the controller would sign in with its own token.
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: reports-2
+  namespace: team-a
+spec:
+  provider:
+    vault:
+      server: https://vault.example.com
+      path: secret
+      version: v2
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: reports

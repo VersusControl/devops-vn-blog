@@ -1,0 +1,40 @@
+# Refuses Vault and Akeyless secret stores that use Kubernetes sign-in without naming an identity,
+# so the controller never signs in with its own token (CVE-2026-130877).
+# Our minimal version of the approach in Red Hat KCS 7151145. On OpenShift, use Red Hat's policy.
+# Start with validationActions [Audit, Warn]; switch to [Deny] once nothing legitimate is flagged.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: eso-store-needs-identity
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["external-secrets.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["secretstores", "clustersecretstores"]
+  variables:
+    - name: p
+      expression: "has(object.spec.provider) ? object.spec.provider : {}"
+  validations:
+    - expression: >-
+        !has(variables.p.vault) || !has(variables.p.vault.auth) ||
+        !has(variables.p.vault.auth.kubernetes) ||
+        has(variables.p.vault.auth.kubernetes.serviceAccountRef) ||
+        has(variables.p.vault.auth.kubernetes.secretRef)
+      message: "Vault Kubernetes sign-in must set serviceAccountRef or secretRef (CVE-2026-130877)"
+    - expression: >-
+        !has(variables.p.akeyless) || !has(variables.p.akeyless.authSecretRef) ||
+        !has(variables.p.akeyless.authSecretRef.kubernetesAuth) ||
+        has(variables.p.akeyless.authSecretRef.kubernetesAuth.serviceAccountRef) ||
+        has(variables.p.akeyless.authSecretRef.kubernetesAuth.secretRef)
+      message: "Akeyless Kubernetes sign-in must set serviceAccountRef or secretRef (CVE-2026-130877)"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: eso-store-needs-identity
+spec:
+  policyName: eso-store-needs-identity
+  validationActions: ["Audit", "Warn"]

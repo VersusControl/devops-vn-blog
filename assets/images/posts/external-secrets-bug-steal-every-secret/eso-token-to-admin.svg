@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="448" viewBox="0 0 760 448" role="img" aria-label="What the External Secrets controller's token can do with the default Helm chart. Branch a: it reads every Secret in every namespace, including database passwords, cloud keys, TLS keys, and values copied from Vault. Branch b: it creates a token for any service account, including one bound to cluster-admin, and that token gives cluster admin: full control.">
+<title>The controller's token reads every Secret and can mint a cluster-admin token</title>
+<rect x="0" y="0" width="760" height="448" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="20" y="20" width="720" height="408" rx="14" fill="#eef2f6" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="36" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.2">KUBERNETES CLUSTER</text>
+<rect x="258" y="44" width="244" height="68" rx="12" fill="#dce8f4" stroke="#2b5f9e" stroke-width="2"/>
+<text x="380.0" y="73.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Controller's token</text>
+<text x="380.0" y="95.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">default Helm chart role</text>
+<rect x="44" y="196" width="308" height="208" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="198.0" y="252.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#d1344b" text-anchor="middle" letter-spacing="1.2">IN EVERY NAMESPACE</text>
+<text x="198.0" y="270.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Every Secret</text>
+<text x="198.0" y="292.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">database passwords</text>
+<text x="198.0" y="313.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">cloud keys</text>
+<text x="198.0" y="334.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">TLS keys</text>
+<text x="198.0" y="355.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">values copied from Vault</text>
+<rect x="408" y="196" width="308" height="84" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="562.0" y="224.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Any service account</text>
+<text x="562.0" y="246.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">even one bound to</text>
+<text x="562.0" y="264.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="middle">cluster-admin</text>
+<rect x="408" y="338" width="308" height="66" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="600.0" y="366.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#d1344b" text-anchor="middle">Cluster admin</text>
+<text x="600.0" y="388.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">full control</text>
+<g transform="translate(466.0 371.0) scale(0.8)"><circle cx="-22" cy="0" r="12.5" fill="none" stroke="#d1344b" stroke-width="9"/><rect x="-7" y="-7.0" width="7" height="14" rx="2" fill="#d1344b"/><rect x="-2" y="-4.0" width="40" height="8" rx="2" fill="#d1344b"/><rect x="22" y="2" width="6" height="15" rx="1.5" fill="#d1344b"/><rect x="32" y="2" width="6" height="19" rx="1.5" fill="#d1344b"/></g>
+<path d="M318.0,112.0 L318.0,148.0 L198.0,148.0 L198.0,176.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M198.0,188.0 L191.5,175.0 L204.5,175.0 Z" fill="#283541"/>
+<circle cx="221.0" cy="176.5" r="9" fill="#283541"/>
+<text x="221.0" y="181.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">a</text>
+<text x="234.0" y="181.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">reads</text>
+<path d="M442.0,112.0 L442.0,148.0 L562.0,148.0 L562.0,176.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M562.0,188.0 L555.5,175.0 L568.5,175.0 Z" fill="#283541"/>
+<circle cx="585.0" cy="176.5" r="9" fill="#283541"/>
+<text x="585.0" y="181.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">b</text>
+<text x="598.0" y="181.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">creates a token for</text>
+<path d="M562.0,280.0 L562.0,318.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M562.0,330.0 L555.5,317.0 L568.5,317.0 Z" fill="#283541"/>
+<text x="576.0" y="314.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">its token gives</text>
+</svg>

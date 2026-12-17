@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="671" viewBox="0 0 760 671" role="img" aria-label="Two SecretStores side by side, each shown as its full YAML. Left: the store payments ends with serviceAccountRef name payments-vault, highlighted, so the ESO controller sends a short-lived token for team-a/payments-vault, a weak key that only opens Vault role payments. Right: the store reports is the same except that the kubernetes block ends at role reports; an empty slot marks the missing serviceAccountRef or secretRef, so the controller sends its own token, a master key that reads every Secret and creates any token.">
+<title>A store that names its identity sends a weak key; a store that names none sends the controller's master key</title>
+<rect x="0" y="0" width="760" height="671" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="16" y="20" width="360" height="631" rx="14" fill="#eef2f6" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="32" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.2">STORE NAMES AN IDENTITY</text>
+<rect x="384" y="20" width="360" height="631" rx="14" fill="#fdf3f5" stroke="#e9a3ae" stroke-width="1.5"/>
+<text x="400" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#d1344b" text-anchor="start" letter-spacing="1.2">STORE NAMES NO IDENTITY</text>
+<rect x="30" y="62" width="332" height="393.2" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<path d="M31.0,94 H361.0 V443.2 A11.0,11.0 0 0 1 350,454.2 H42 A11.0,11.0 0 0 1 31.0,443.2 Z" fill="#f6f8fa"/>
+<path d="M31,94 H361" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="44.0" y="83.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b">SecretStore payments</text>
+<text x="348" y="81.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#526579" text-anchor="end" letter-spacing="1.2">YAML</text>
+<rect x="32" y="395.5" width="328" height="39.0" rx="0" fill="#dff1e6" stroke="none" stroke-width="0"/>
+<rect x="32" y="395.5" width="3.5" height="39.0" rx="0" fill="#1e7f4f" stroke="none" stroke-width="0"/>
+<text x="44.0" y="117.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">apiVersion</text>
+<text x="122.3" y="117.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="137.9" y="117.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">external-secrets.io/v1</text>
+<text x="44.0" y="136.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kind</text>
+<text x="75.3" y="136.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="91.0" y="136.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">SecretStore</text>
+<text x="44.0" y="156.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">metadata</text>
+<text x="106.6" y="156.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="59.7" y="175.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">name</text>
+<text x="91.0" y="175.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="106.6" y="175.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">payments</text>
+<text x="59.7" y="195.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">namespace</text>
+<text x="130.1" y="195.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="145.8" y="195.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">team-a</text>
+<text x="44.0" y="214.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">spec</text>
+<text x="75.3" y="214.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="59.7" y="234.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">provider</text>
+<text x="122.3" y="234.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="75.3" y="253.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">vault</text>
+<text x="114.5" y="253.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="91.0" y="273.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">server</text>
+<text x="137.9" y="273.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="153.6" y="273.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">https://vault.example.com</text>
+<text x="91.0" y="292.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">path</text>
+<text x="122.3" y="292.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="137.9" y="292.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">secret</text>
+<text x="91.0" y="312.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">version</text>
+<text x="145.8" y="312.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="161.4" y="312.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">v2</text>
+<text x="91.0" y="331.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">auth</text>
+<text x="122.3" y="331.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="106.6" y="351.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kubernetes</text>
+<text x="184.9" y="351.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="122.3" y="370.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">mountPath</text>
+<text x="192.7" y="370.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="208.4" y="370.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">kubernetes</text>
+<text x="122.3" y="390.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">role</text>
+<text x="153.6" y="390.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="169.2" y="390.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">payments</text>
+<text x="122.3" y="409.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">serviceAccountRef</text>
+<text x="255.4" y="409.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="137.9" y="429.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">name</text>
+<text x="169.2" y="429.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="184.9" y="429.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1e7f4f">payments-vault</text>
+<rect x="398" y="62" width="332" height="393.20000000000005" rx="12" fill="#ffffff" stroke="#d1344b" stroke-width="2"/>
+<path d="M399.0,94 H729.0 V443.20000000000005 A11.0,11.0 0 0 1 718,454.20000000000005 H410 A11.0,11.0 0 0 1 399.0,443.20000000000005 Z" fill="#f6f8fa"/>
+<path d="M399,94 H729" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="412.0" y="83.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b">SecretStore reports</text>
+<text x="716" y="81.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#526579" text-anchor="end" letter-spacing="1.2">YAML</text>
+<text x="412.0" y="117.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">apiVersion</text>
+<text x="490.3" y="117.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="505.9" y="117.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">external-secrets.io/v1</text>
+<text x="412.0" y="136.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kind</text>
+<text x="443.3" y="136.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="459.0" y="136.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">SecretStore</text>
+<text x="412.0" y="156.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">metadata</text>
+<text x="474.6" y="156.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="427.7" y="175.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">name</text>
+<text x="459.0" y="175.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="474.6" y="175.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">reports</text>
+<text x="427.7" y="195.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">namespace</text>
+<text x="498.1" y="195.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="513.8" y="195.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">team-a</text>
+<text x="412.0" y="214.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">spec</text>
+<text x="443.3" y="214.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="427.7" y="234.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">provider</text>
+<text x="490.3" y="234.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="443.3" y="253.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">vault</text>
+<text x="482.5" y="253.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="459.0" y="273.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">server</text>
+<text x="505.9" y="273.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="521.6" y="273.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">https://vault.example.com</text>
+<text x="459.0" y="292.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">path</text>
+<text x="490.3" y="292.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="505.9" y="292.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">secret</text>
+<text x="459.0" y="312.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">version</text>
+<text x="513.8" y="312.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="529.4" y="312.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">v2</text>
+<text x="459.0" y="331.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">auth</text>
+<text x="490.3" y="331.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="474.6" y="351.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kubernetes</text>
+<text x="552.9" y="351.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="490.3" y="370.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">mountPath</text>
+<text x="560.7" y="370.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="576.4" y="370.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">kubernetes</text>
+<text x="490.3" y="390.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">role</text>
+<text x="521.6" y="390.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="537.2" y="390.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">reports</text>
+<rect x="486.28125" y="398.0" width="233.71875" height="45.700000000000045" rx="6" fill="#fbe1e5" stroke="#d1344b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="496.3" y="415.6" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#d1344b">missing:</text>
+<text x="496.3" y="432.6" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#d1344b">no serviceAccountRef / secretRef</text>
+<rect x="40" y="513.2" width="312" height="122.0" rx="12" fill="#f0f8f3" stroke="#1e7f4f" stroke-width="2"/>
+<text x="240.0" y="550.2" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1e7f4f" text-anchor="middle" letter-spacing="1.2">WEAK KEY</text>
+<text x="240.0" y="568.2" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Short-lived token</text>
+<text x="240.0" y="590.2" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="middle">team-a/payments-vault</text>
+<text x="240.0" y="608.2" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">only Vault role payments</text>
+<rect x="408" y="513.2" width="312" height="122.0" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="608.0" y="550.2" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#d1344b" text-anchor="middle" letter-spacing="1.2">MASTER KEY</text>
+<text x="608.0" y="568.2" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#d1344b" text-anchor="middle">Controller's own token</text>
+<text x="608.0" y="590.2" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">reads every Secret</text>
+<text x="608.0" y="608.2" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">creates any token</text>
+<g transform="translate(94.0 574.2) scale(0.72)"><circle cx="-22" cy="0" r="11" fill="none" stroke="#1e7f4f" stroke-width="6"/><rect x="-7" y="-5.5" width="7" height="11" rx="2" fill="#1e7f4f"/><rect x="-2" y="-2.5" width="40" height="5" rx="2" fill="#1e7f4f"/><rect x="30" y="2" width="6" height="11" rx="1.5" fill="#1e7f4f"/></g>
+<g transform="translate(458.0 574.2) scale(0.8)"><circle cx="-22" cy="0" r="12.5" fill="none" stroke="#d1344b" stroke-width="9"/><rect x="-7" y="-7.0" width="7" height="14" rx="2" fill="#d1344b"/><rect x="-2" y="-4.0" width="40" height="8" rx="2" fill="#d1344b"/><rect x="22" y="2" width="6" height="15" rx="1.5" fill="#d1344b"/><rect x="32" y="2" width="6" height="19" rx="1.5" fill="#d1344b"/></g>
+<path d="M196.0,455.2 L196.0,493.7" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M196.0,505.2 L189.5,492.2 L202.5,492.2 Z" fill="#283541"/>
+<text x="210.0" y="489.20000000000005" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">controller sends</text>
+<path d="M564.0,455.2 L564.0,493.7" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M564.0,505.2 L557.5,492.2 L570.5,492.2 Z" fill="#283541"/>
+<text x="578.0" y="489.20000000000005" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">controller sends</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="578" viewBox="0 0 760 578" role="img" aria-label="The fix in order. Step 1: give every store its own identity, until find-stores.sh lists none. Step 2: add the admission policy in Audit and Warn mode, where a bad store gets a warning but is still saved, then switch to Deny, where a bad store is refused and a good store passes. The policy only checks creates and updates, so existing stores must be fixed in step 1. Step 3: narrow who can write stores. Step 4: treat an unknown store as an incident.">
+<title>Fix it in four steps: own identity per store, admission policy from Warn to Deny, narrow store writers, unknown store means incident</title>
+<rect x="0" y="0" width="760" height="578" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="76" y="20" width="648" height="72" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="400.0" y="51.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Give every store its own identity</text>
+<text x="274.546875" y="73.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">done when</text>
+<text x="342.46875" y="73.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="start">find-stores.sh</text>
+<text x="451.515625" y="73.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">lists no store</text>
+<circle cx="42" cy="56.0" r="15" fill="#283541"/>
+<text x="42" y="62.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="76" y="132" width="648" height="204" rx="14" fill="#eef2f6" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="92" y="158" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.2">ADD THE ADMISSION POLICY</text>
+<circle cx="42" cy="234.0" r="15" fill="#283541"/>
+<text x="42" y="240.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="96" y="172" width="234" height="96" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="213.0" y="196.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#526579" text-anchor="middle" letter-spacing="1.2">FIRST</text>
+<text x="213.0" y="214.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Audit + Warn</text>
+<text x="213.0" y="236.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">bad store: warning</text>
+<text x="213.0" y="254.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">still saved</text>
+<rect x="470" y="172" width="234" height="96" rx="12" fill="#dce8f4" stroke="#2b5f9e" stroke-width="2"/>
+<text x="587.0" y="196.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#526579" text-anchor="middle" letter-spacing="1.2">THEN</text>
+<text x="587.0" y="214.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Deny</text>
+<text x="587.0" y="236.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#d1344b" text-anchor="middle">bad store: refused</text>
+<text x="587.0" y="254.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1e7f4f" text-anchor="middle">good store: passes</text>
+<path d="M330.0,220.0 L450.5,220.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M462.0,220.0 L449.0,226.5 L449.0,213.5 Z" fill="#283541"/>
+<text x="400.0" y="210.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="middle">switch</text>
+<circle cx="178.3359375" cy="302.5" r="8" fill="none" stroke="#d1344b" stroke-width="1.6"/>
+<text x="178.3359375" y="306.5" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#d1344b" text-anchor="middle">!</text>
+<text x="194.3359375" y="307.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">Only checks creates and updates: existing stores must be fixed in step 1</text>
+<rect x="76" y="376" width="648" height="72" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="400.0" y="407.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Narrow who can write stores</text>
+<text x="254.8828125" y="429.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">turn off</text>
+<text x="300.1953125" y="429.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="start">aggregateToEdit</text>
+<text x="413.1640625" y="429.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">, grant a separate Role</text>
+<circle cx="42" cy="412.0" r="15" fill="#283541"/>
+<text x="42" y="418.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="76" y="488" width="648" height="72" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="400.0" y="519.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Unknown store = incident</text>
+<text x="400.0" y="541.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">keep evidence, restart the controller, rotate secrets</text>
+<circle cx="42" cy="524.0" r="15" fill="#283541"/>
+<text x="42" y="530.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<path d="M400.0,92.0 L400.0,112.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M400.0,124.0 L393.5,111.0 L406.5,111.0 Z" fill="#283541"/>
+<path d="M400.0,336.0 L400.0,356.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M400.0,368.0 L393.5,355.0 L406.5,355.0 Z" fill="#283541"/>
+<path d="M400.0,448.0 L400.0,468.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M400.0,480.0 L393.5,467.0 L406.5,467.0 Z" fill="#283541"/>
+</svg>

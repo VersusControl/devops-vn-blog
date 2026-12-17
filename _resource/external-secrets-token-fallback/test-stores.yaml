@@ -1,0 +1,43 @@
+# Two stores for the lab. Neither is ever used: the controller is scaled to 0 and the
+# server is a placeholder domain.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: payments-vault
+  namespace: team-a
+---
+# Names its own identity: the controller signs in as team-a/payments-vault.
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: payments
+  namespace: team-a
+spec:
+  provider:
+    vault:
+      server: https://vault.example.com
+      path: secret
+      version: v2
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: payments
+          serviceAccountRef:
+            name: payments-vault
+---
+# Names no identity: the controller would sign in with its own token.
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: reports
+  namespace: team-a
+spec:
+  provider:
+    vault:
+      server: https://vault.example.com
+      path: secret
+      version: v2
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: reports

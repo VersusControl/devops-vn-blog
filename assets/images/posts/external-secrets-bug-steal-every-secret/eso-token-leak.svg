@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="881" viewBox="0 0 760 881" role="img" aria-label="How a team user gets the External Secrets controller's token, in four steps. 1: a team user with edit on team-a creates a SecretStore, shown as example YAML: the same as the store reports, but server is https://attacker.example, marked as the attacker's server, and an empty slot marks that it names no identity. 2: the API server checks the role; edit allows it, so the store is saved. An optional admission policy at this step refuses it. 3: the ESO controller picks up the store, finds no identity, and sends its own token to attacker.example, where the user collects it. 4: the user replays the token at the API server, which sees the controller and allows cluster admin: read every Secret and create a token for any service account.">
+<title>A store with no identity makes the ESO controller send its own token to the attacker, who replays it as cluster admin</title>
+<rect x="0" y="0" width="760" height="881" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="20" y="20" width="166" height="841" rx="14" fill="#fdf3f5" stroke="#e9a3ae" stroke-width="1.5"/>
+<text x="36" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#d1344b" text-anchor="start" letter-spacing="1.2">ATTACKER</text>
+<rect x="352" y="20" width="388" height="841" rx="14" fill="#eef2f6" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="368" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.2">KUBERNETES CLUSTER</text>
+<rect x="32" y="60" width="142" height="88" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="103.0" y="100.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Team user</text>
+<text x="103.0" y="120.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="middle">edit on team-a</text>
+<rect x="32" y="775.7" width="142" height="74.0" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="103.0" y="808.7" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Their server</text>
+<text x="103.0" y="828.7" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="middle">attacker.example</text>
+<rect x="370" y="60" width="162" height="88" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="451.0" y="100.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">API server</text>
+<text x="451.0" y="120.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">checks the role</text>
+<rect x="370" y="206" width="162" height="80" rx="12" fill="#f0f8f3" stroke="#1e7f4f" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="451.0" y="232.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1e7f4f" text-anchor="middle" letter-spacing="1.2">OPTIONAL</text>
+<text x="451.0" y="250.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#1e7f4f" text-anchor="middle">Admission policy</text>
+<text x="451.0" y="270.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">refuses it</text>
+<rect x="366" y="344" width="360" height="373.70000000000005" rx="12" fill="#ffffff" stroke="#d1344b" stroke-width="2"/>
+<path d="M367.0,376 H725.0 V705.7 A11.0,11.0 0 0 1 714,716.7 H378 A11.0,11.0 0 0 1 367.0,705.7 Z" fill="#f6f8fa"/>
+<path d="M367,376 H725" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="380.0" y="365.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#17212b">SecretStore reports</text>
+<text x="712" y="363.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#d1344b" text-anchor="end" letter-spacing="1.2">EXAMPLE</text>
+<rect x="368" y="541.0" width="356" height="19.5" rx="0" fill="#fbe1e5" stroke="none" stroke-width="0"/>
+<rect x="368" y="541.0" width="3.5" height="19.5" rx="0" fill="#d1344b" stroke="none" stroke-width="0"/>
+<text x="380.0" y="399.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">apiVersion</text>
+<text x="458.3" y="399.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="473.9" y="399.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">external-secrets.io/v1</text>
+<text x="380.0" y="418.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kind</text>
+<text x="411.3" y="418.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="427.0" y="418.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">SecretStore</text>
+<text x="380.0" y="438.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">metadata</text>
+<text x="442.6" y="438.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="395.7" y="457.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">name</text>
+<text x="427.0" y="457.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="442.6" y="457.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">reports</text>
+<text x="395.7" y="477.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">namespace</text>
+<text x="466.1" y="477.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="481.8" y="477.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">team-a</text>
+<text x="380.0" y="496.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">spec</text>
+<text x="411.3" y="496.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="395.7" y="516.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">provider</text>
+<text x="458.3" y="516.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="411.3" y="535.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">vault</text>
+<text x="450.5" y="535.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="427.0" y="555.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">server</text>
+<text x="473.9" y="555.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="489.6" y="555.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#d1344b">https://attacker.example</text>
+<text x="427.0" y="574.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">path</text>
+<text x="458.3" y="574.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="473.9" y="574.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">secret</text>
+<text x="427.0" y="594.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">version</text>
+<text x="481.8" y="594.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="497.4" y="594.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">v2</text>
+<text x="427.0" y="613.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">auth</text>
+<text x="458.3" y="613.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="442.6" y="633.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kubernetes</text>
+<text x="520.9" y="633.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="458.3" y="652.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">mountPath</text>
+<text x="528.7" y="652.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="544.4" y="652.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">kubernetes</text>
+<text x="458.3" y="672.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">role</text>
+<text x="489.6" y="672.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="505.2" y="672.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">reports</text>
+<rect x="454.28125" y="680.0" width="261.71875" height="26.200000000000045" rx="6" fill="#fbe1e5" stroke="#d1344b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="464.3" y="696.4" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#d1344b">no identity</text>
+<text x="710" y="594.43" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#d1344b" text-anchor="end">attacker's server</text>
+<path d="M653.7,560.5 V579.4" stroke="#d1344b" stroke-width="2"/>
+<circle cx="653.7" cy="564.0" r="3.5" fill="#d1344b"/>
+<rect x="370" y="775.7" width="162" height="74.0" rx="12" fill="#dce8f4" stroke="#2b5f9e" stroke-width="2"/>
+<text x="451.0" y="808.7" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">ESO controller</text>
+<text x="451.0" y="828.7" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">uses its own token</text>
+<rect x="592" y="60" width="134" height="88" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="659.0" y="91.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#d1344b" text-anchor="middle">Cluster admin</text>
+<text x="659.0" y="111.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">reads every Secret</text>
+<text x="659.0" y="129.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">creates any token</text>
+<path d="M174.0,86.0 L350.5,86.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M362.0,86.0 L349.0,92.5 L349.0,79.5 Z" fill="#283541"/>
+<circle cx="227.8359375" cy="71.5" r="9" fill="#283541"/>
+<text x="227.8359375" y="76" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="240.8359375" y="76" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">creates store</text>
+<path d="M174.0,122.0 L350.5,122.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M362.0,122.0 L349.0,128.5 L349.0,115.5 Z" fill="#283541"/>
+<circle cx="226.640625" cy="140.5" r="9" fill="#283541"/>
+<text x="226.640625" y="145" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="239.640625" y="145" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">replays token</text>
+<path d="M451.0,148.0 L451.0,186.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M451.0,198.0 L444.5,185.0 L457.5,185.0 Z" fill="#283541"/>
+<circle cx="474.0" cy="177.5" r="9" fill="#283541"/>
+<text x="474.0" y="182.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="487.0" y="182.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">edit allows it</text>
+<path d="M451.0,286.0 L451.0,324.5" fill="none" stroke="#1e7f4f" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M451.0,336.0 L444.5,323.0 L457.5,323.0 Z" fill="#1e7f4f"/>
+<text x="465.0" y="320.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#526579" text-anchor="start">without it, saved</text>
+<path d="M451.0,717.7 L451.0,756.2" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M451.0,767.7 L444.5,754.7 L457.5,754.7 Z" fill="#283541"/>
+<text x="465.0" y="751.7" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">picks up store</text>
+<path d="M370.0,812.7 L193.5,812.7" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M182.0,812.7 L195.0,806.2 L195.0,819.2 Z" fill="#283541"/>
+<circle cx="206.90625" cy="798.2" r="9" fill="#283541"/>
+<text x="206.90625" y="802.7" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="219.90625" y="802.7" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">sends its own token</text>
+<path d="M103.0,775.7 L103.0,167.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M103.0,156.0 L109.5,169.0 L96.5,169.0 Z" fill="#283541"/>
+<text x="115.0" y="466.85" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">token</text>
+<path d="M532.0,104.0 L572.5,104.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M584.0,104.0 L571.0,110.5 L571.0,97.5 Z" fill="#283541"/>
+</svg>

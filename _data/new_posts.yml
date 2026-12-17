@@ -1,6 +1,12 @@
 # Latest posts shown on the home page. All entries link to translated
 # English posts. Update as new folders are translated.
 
+- title: "External Secrets Bug Lets Hackers Steal Every Secret in Your Cluster"
+  subtitle: "How one secret store with no identity makes External Secrets Operator send its own token to a stranger, how to check your cluster in five minutes, and how to close it before a fix ships."
+  category: "Security · Kubernetes"
+  image: /assets/images/posts/external-secrets-bug-steal-every-secret/cover.svg
+  url: /external-secrets-bug-steal-every-secret/
+
 - title: "Deleting a Leaked Secret from Git Doesn't Remove It"
   subtitle: "Why a deleted key is still in your repository, how anyone can find it with one command, and the order that fixes the leak: rotate the key first, then clean history only if you need to."
   category: "Security · Git"

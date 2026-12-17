@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1037" viewBox="0 0 1500 1037" role="img" aria-label="How External Secrets Operator copies a password from Vault into Kubernetes, in eleven numbered steps: steps 1 to 3 in a left column, steps 4 to 11 in a right column. In the team-a namespace: 1, the team creates the ServiceAccount payments-vault. 2, the team writes the SecretStore payments, shown as YAML: server https://vault.example.com is where to fetch, and serviceAccountRef name payments-vault is who to sign in as. 3, the team writes the ExternalSecret payments-db, shown as YAML: secretStoreRef payments is which store, target payments-db is the Secret to create, and remoteRef key payments/db, property password is what to copy. Cluster-wide, in the right column: 4, an arrow leaves the ExternalSecret on its right side and goes right into the ESO controller, which reads the ExternalSecret and its store. 5, the controller asks the API server for a 10-minute token and gets one that works only for payments-vault. 6, the controller sends the token to HashiCorp Vault, outside the cluster: log me in as role payments. Highlighted: 7, Vault asks the Kubernetes API server whether the token is real; 8, the API server answers yes, team-a/payments-vault. Vault trusts any token Kubernetes says is real. 9, Vault checks role payments and returns the password. Back in team-a: 10, the controller writes the Kubernetes Secret payments-db; 11, the app Pod reads the Secret. A dashed loop from the app Pod back over the top to the controller says every 1h, the refreshInterval, the controller goes back to step 4.">
+<title>ESO signs in to Vault with a 10-minute token for payments-vault, Vault checks it with Kubernetes, and the password lands in a Kubernetes Secret</title>
+<rect x="0" y="0" width="1500" height="1037" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="20" y="20" width="696" height="997.0" rx="14" fill="#eef2f6" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="36" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.2">TEAM-A NAMESPACE</text>
+<rect x="760" y="178" width="496" height="116" rx="14" fill="#eef2f6" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="776" y="204" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.2">CLUSTER-WIDE</text>
+<rect x="1268" y="178" width="188" height="116" rx="14" fill="#f7f9fb" stroke="#c3cdd8" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="1284" y="204" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.2">OUTSIDE THE CLUSTER</text>
+<rect x="760" y="700" width="696" height="116" rx="14" fill="#eef2f6" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="776" y="726" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.2">TEAM-A NAMESPACE</text>
+<rect x="88.0" y="60" width="240.0" height="62" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<circle cx="120.0" cy="85.0" r="6.5" fill="none" stroke="#283541" stroke-width="2"/><path d="M108.0,105.0 C108.0,95.0 132.0,95.0 132.0,105.0" fill="none" stroke="#283541" stroke-width="2" stroke-linecap="round"/>
+<text x="148.0" y="88.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#17212b" text-anchor="start">Your team</text>
+<text x="148.0" y="108.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">works in namespace team-a</text>
+<rect x="496" y="60" width="204" height="62" rx="12" fill="#f0f8f3" stroke="#1e7f4f" stroke-width="2"/>
+<rect x="514" y="80.0" width="28" height="22" rx="3.5" fill="#ffffff" stroke="#1e7f4f" stroke-width="2"/><circle cx="522.5" cy="88.5" r="3.2" fill="none" stroke="#1e7f4f" stroke-width="1.8"/><path d="M517.5,98.0 C517.5,93.0 527.5,93.0 527.5,98.0" fill="none" stroke="#1e7f4f" stroke-width="1.8"/><path d="M531,87.0 H538 M531,92.0 H538 M531,97.0 H535" stroke="#1e7f4f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="556" y="88.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#17212b" text-anchor="start">ServiceAccount</text>
+<text x="556" y="108.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="start">payments-vault</text>
+<path d="M328.0,91.0 L476.5,91.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M488.0,91.0 L475.0,97.5 L475.0,84.5 Z" fill="#283541"/>
+<circle cx="381.1" cy="74.0" r="11.5" fill="#283541"/>
+<text x="381.140625" y="78.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="398.640625" y="79.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">creates</text>
+<path d="M208.0,122.0 L208.0,158.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M208.0,170.0 L201.5,157.0 L214.5,157.0 Z" fill="#283541"/>
+<circle cx="235.5" cy="146.0" r="11.5" fill="#283541"/>
+<text x="235.5" y="150.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="253.0" y="151.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">Team writes the SecretStore</text>
+<path d="M208.0,561.5 L208.0,598.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M208.0,609.5 L201.5,596.5 L214.5,596.5 Z" fill="#283541"/>
+<circle cx="235.5" cy="585.5" r="11.5" fill="#283541"/>
+<text x="235.5" y="590.3" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="253.0" y="590.5" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">Team writes the ExternalSecret</text>
+<rect x="36" y="178" width="344" height="383.5" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<path d="M37.0,212 H379.0 V549.5 A11.0,11.0 0 0 1 368,560.5 H48 A11.0,11.0 0 0 1 37.0,549.5 Z" fill="#f6f8fa"/>
+<path d="M37,212 H379" stroke="#c3cdd8" stroke-width="1.5"/>
+<path d="M51,185.0 H61 L66,190.0 V205.0 H51 Z" fill="#ffffff" stroke="#283541" stroke-width="1.8" stroke-linejoin="round"/><path d="M61,185.0 V190.0 H66" fill="none" stroke="#283541" stroke-width="1.8" stroke-linejoin="round"/><path d="M54.5,195.0 H62.5 M54.5,199.5 H62.5" stroke="#283541" stroke-width="1.5" stroke-linecap="round"/>
+<text x="75.0" y="200.4" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b">SecretStore payments</text>
+<text x="366" y="198.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#526579" text-anchor="end" letter-spacing="1.2">YAML</text>
+<rect x="38" y="377.0" width="340" height="19.5" rx="0" fill="#dce8f4" stroke="none" stroke-width="0"/>
+<rect x="38" y="377.0" width="3.5" height="19.5" rx="0" fill="#2b5f9e" stroke="none" stroke-width="0"/>
+<rect x="38" y="513.5" width="340" height="39.0" rx="0" fill="#dff1e6" stroke="none" stroke-width="0"/>
+<rect x="38" y="513.5" width="3.5" height="39.0" rx="0" fill="#1e7f4f" stroke="none" stroke-width="0"/>
+<text x="50.0" y="235.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">apiVersion</text>
+<text x="128.3" y="235.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="143.9" y="235.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">external-secrets.io/v1</text>
+<text x="50.0" y="254.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kind</text>
+<text x="81.3" y="254.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="97.0" y="254.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">SecretStore</text>
+<text x="50.0" y="274.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">metadata</text>
+<text x="112.6" y="274.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="65.7" y="293.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">name</text>
+<text x="97.0" y="293.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="112.6" y="293.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">payments</text>
+<text x="65.7" y="313.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">namespace</text>
+<text x="136.1" y="313.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="151.8" y="313.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">team-a</text>
+<text x="50.0" y="332.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">spec</text>
+<text x="81.3" y="332.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="65.7" y="352.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">provider</text>
+<text x="128.3" y="352.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="81.3" y="371.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">vault</text>
+<text x="120.5" y="371.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="97.0" y="391.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">server</text>
+<text x="143.9" y="391.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="159.6" y="391.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#2b5f9e">https://vault.example.com</text>
+<text x="97.0" y="410.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">path</text>
+<text x="128.3" y="410.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="143.9" y="410.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">secret</text>
+<text x="97.0" y="430.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">version</text>
+<text x="151.8" y="430.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="167.4" y="430.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">v2</text>
+<text x="97.0" y="449.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">auth</text>
+<text x="128.3" y="449.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="112.6" y="469.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kubernetes</text>
+<text x="190.9" y="469.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="128.3" y="488.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">mountPath</text>
+<text x="198.7" y="488.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="214.4" y="488.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">kubernetes</text>
+<text x="128.3" y="508.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">role</text>
+<text x="159.6" y="508.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="175.2" y="508.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">payments</text>
+<text x="128.3" y="527.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">serviceAccountRef</text>
+<text x="261.4" y="527.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="143.9" y="547.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">name</text>
+<text x="175.2" y="547.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="190.9" y="547.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1e7f4f">payments-vault</text>
+<circle cx="380" cy="386.8" r="3.5" fill="#2b5f9e"/>
+<path d="M380,386.8 H402" stroke="#2b5f9e" stroke-width="2"/>
+<text x="408" y="391.55" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#2b5f9e" text-anchor="start">where to fetch</text>
+<circle cx="380" cy="533.0" r="3.5" fill="#1e7f4f"/>
+<path d="M380,533.0 H402" stroke="#1e7f4f" stroke-width="2"/>
+<text x="408" y="537.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1e7f4f" text-anchor="start">who to sign in as</text>
+<rect x="36" y="617.5" width="344" height="383.5" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<path d="M37.0,651.5 H379.0 V989.0 A11.0,11.0 0 0 1 368,1000.0 H48 A11.0,11.0 0 0 1 37.0,989.0 Z" fill="#f6f8fa"/>
+<path d="M37,651.5 H379" stroke="#c3cdd8" stroke-width="1.5"/>
+<path d="M51,624.5 H61 L66,629.5 V644.5 H51 Z" fill="#ffffff" stroke="#283541" stroke-width="1.8" stroke-linejoin="round"/><path d="M61,624.5 V629.5 H66" fill="none" stroke="#283541" stroke-width="1.8" stroke-linejoin="round"/><path d="M54.5,634.5 H62.5 M54.5,639.0 H62.5" stroke="#283541" stroke-width="1.5" stroke-linecap="round"/>
+<text x="75.0" y="639.9" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b">ExternalSecret payments-db</text>
+<text x="366" y="638.3" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#526579" text-anchor="end" letter-spacing="1.2">YAML</text>
+<rect x="38" y="797.0" width="340" height="58.5" rx="0" fill="#ebe4f5" stroke="none" stroke-width="0"/>
+<rect x="38" y="797.0" width="3.5" height="58.5" rx="0" fill="#6b43a3" stroke="none" stroke-width="0"/>
+<rect x="38" y="855.5" width="340" height="39.0" rx="0" fill="#fbecd6" stroke="none" stroke-width="0"/>
+<rect x="38" y="855.5" width="3.5" height="39.0" rx="0" fill="#975700" stroke="none" stroke-width="0"/>
+<rect x="38" y="933.5" width="340" height="58.5" rx="0" fill="#dce8f4" stroke="none" stroke-width="0"/>
+<rect x="38" y="933.5" width="3.5" height="58.5" rx="0" fill="#2b5f9e" stroke="none" stroke-width="0"/>
+<text x="50.0" y="674.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">apiVersion</text>
+<text x="128.3" y="674.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="143.9" y="674.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">external-secrets.io/v1</text>
+<text x="50.0" y="694.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kind</text>
+<text x="81.3" y="694.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="97.0" y="694.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">ExternalSecret</text>
+<text x="50.0" y="713.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">metadata</text>
+<text x="112.6" y="713.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="65.7" y="733.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">name</text>
+<text x="97.0" y="733.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="112.6" y="733.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">payments-db</text>
+<text x="65.7" y="752.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">namespace</text>
+<text x="136.1" y="752.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="151.8" y="752.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">team-a</text>
+<text x="50.0" y="772.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">spec</text>
+<text x="81.3" y="772.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="65.7" y="791.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">refreshInterval</text>
+<text x="183.1" y="791.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="198.7" y="791.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">1h</text>
+<text x="65.7" y="811.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">secretStoreRef</text>
+<text x="175.2" y="811.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="81.3" y="830.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">name</text>
+<text x="112.6" y="830.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="128.3" y="830.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#6b43a3">payments</text>
+<text x="81.3" y="850.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">kind</text>
+<text x="112.6" y="850.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="128.3" y="850.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#6b43a3">SecretStore</text>
+<text x="65.7" y="869.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">target</text>
+<text x="112.6" y="869.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="81.3" y="889.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">name</text>
+<text x="112.6" y="889.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="128.3" y="889.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#975700">payments-db</text>
+<text x="65.7" y="908.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">data</text>
+<text x="97.0" y="908.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="81.3" y="928.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">- secretKey</text>
+<text x="167.4" y="928.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="183.1" y="928.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b">password</text>
+<text x="97.0" y="947.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">remoteRef</text>
+<text x="167.4" y="947.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="112.6" y="967.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">key</text>
+<text x="136.1" y="967.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="151.8" y="967.4" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#2b5f9e">payments/db</text>
+<text x="112.6" y="986.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2b5f9e">property</text>
+<text x="175.2" y="986.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#526579">:</text>
+<text x="190.9" y="986.9" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#2b5f9e">password</text>
+<circle cx="380" cy="826.2" r="3.5" fill="#6b43a3"/>
+<path d="M380,826.2 H402" stroke="#6b43a3" stroke-width="2"/>
+<text x="408" y="831.05" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#6b43a3" text-anchor="start">which store</text>
+<circle cx="380" cy="875.0" r="3.5" fill="#975700"/>
+<path d="M380,875.0 H402" stroke="#975700" stroke-width="2"/>
+<text x="408" y="879.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#975700" text-anchor="start">Secret to create</text>
+<circle cx="380" cy="962.8" r="3.5" fill="#2b5f9e"/>
+<path d="M380,962.8 H402" stroke="#2b5f9e" stroke-width="2"/>
+<text x="408" y="967.55" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#2b5f9e" text-anchor="start">what to copy</text>
+<path d="M380.0,985.0 L738.0,985.0 L738.0,249.0 L842.5,249.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M854.0,249.0 L841.0,255.5 L841.0,242.5 Z" fill="#283541"/>
+<circle cx="763.5" cy="958.0" r="11.5" fill="#283541"/>
+<text x="763.5" y="962.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="781" y="963.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">Controller reads the ExternalSecret</text>
+<text x="781" y="981.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">and its store</text>
+<rect x="962.0" y="476" width="494.0" height="106" rx="12" fill="#edf3fa" stroke="#2b5f9e" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M948.0,280 V638.0" stroke="#9aa7b5" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M1182,280 V580.0" stroke="#9aa7b5" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M1362.0,280 V652.0" stroke="#9aa7b5" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="862.0" y="218" width="172.0" height="62" rx="12" fill="#dce8f4" stroke="#2b5f9e" stroke-width="2"/>
+<text x="948.0" y="246.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#17212b" text-anchor="middle">ESO controller</text>
+<text x="907.90625" y="266.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">runs as a Pod</text>
+<rect x="1122" y="218" width="120" height="62" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="1182.0" y="246.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#17212b" text-anchor="middle">API server</text>
+<text x="1148.5234375" y="266.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">Kubernetes</text>
+<rect x="1282" y="218" width="160" height="62" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="1362.0" y="246.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#17212b" text-anchor="middle">HashiCorp Vault</text>
+<text x="1297.984375" y="266.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="start">vault.example.com</text>
+<path d="M948.0,334.0 L1163.5,334.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1175.0,334.0 L1162.0,340.5 L1162.0,327.5 Z" fill="#283541"/>
+<circle cx="969.5" cy="319.0" r="11.5" fill="#283541"/>
+<text x="969.5" y="323.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="987.0" y="324" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">asks for a 10-minute token</text>
+<rect x="960.8046875" y="356" width="208.390625" height="30" rx="15" fill="#f0f8f3" stroke="#1e7f4f" stroke-width="1.5"/>
+<circle cx="978.8046875" cy="371.0" r="4.6" fill="none" stroke="#1e7f4f" stroke-width="2"/><path d="M983.4046875,371.0 H993.8046875 M990.3046875,371.0 V375.5 M993.3046875,371.0 V374.5" fill="none" stroke="#1e7f4f" stroke-width="2" stroke-linecap="round"/>
+<text x="1002.8046875" y="375.6" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#1e7f4f" text-anchor="start">only for </text>
+<text x="1051.4609375" y="375.6" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1e7f4f" text-anchor="start">payments-vault</text>
+<path d="M1182.0,400.0 L966.5,400.0" fill="none" stroke="#1e7f4f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M955.0,400.0 L968.0,393.5 L968.0,406.5 Z" fill="#1e7f4f"/>
+<path d="M948.0,458.0 L1343.5,458.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1355.0,458.0 L1342.0,464.5 L1342.0,451.5 Z" fill="#283541"/>
+<circle cx="969.5" cy="423.0" r="11.5" fill="#283541"/>
+<text x="969.5" y="427.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="987.0" y="428" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">sends the token to Vault</text>
+<text x="987.0" y="446" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">“log me in as role payments”</text>
+<path d="M1362.0,510.0 L1200.5,510.0" fill="none" stroke="#2b5f9e" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1189.0,510.0 L1202.0,503.5 L1202.0,516.5 Z" fill="#2b5f9e"/>
+<circle cx="1201.5" cy="493.0" r="11.5" fill="#2b5f9e"/>
+<text x="1201.5" y="497.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<text x="1219" y="498" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">“is this token real?”</text>
+<path d="M1182.0,566.0 L1343.5,566.0" fill="none" stroke="#2b5f9e" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1355.0,566.0 L1342.0,572.5 L1342.0,559.5 Z" fill="#2b5f9e"/>
+<circle cx="1201.5" cy="531.0" r="11.5" fill="#2b5f9e"/>
+<text x="1201.5" y="535.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<text x="1219" y="536" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">“yes, it’s”</text>
+<text x="1190" y="554" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b" text-anchor="start">team-a/payments-vault</text>
+<text x="974.0" y="525.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2b5f9e" text-anchor="start">Vault trusts any token</text>
+<text x="974.0" y="543.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2b5f9e" text-anchor="start">Kubernetes says is real</text>
+<path d="M1362.0,638.0 L966.5,638.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M955.0,638.0 L968.0,631.5 L968.0,644.5 Z" fill="#283541"/>
+<circle cx="969.5" cy="603.0" r="11.5" fill="#283541"/>
+<text x="969.5" y="607.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+<text x="987.0" y="608" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">checks role payments,</text>
+<text x="987.0" y="626" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">returns the password</text>
+<path d="M948.0,638.0 L948.0,720.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M948.0,732.0 L941.5,719.0 L954.5,719.0 Z" fill="#283541"/>
+<circle cx="975.5" cy="673.0" r="11.5" fill="#283541"/>
+<text x="975.5" y="677.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+<text x="993.0" y="678.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">Controller writes the Secret</text>
+<rect x="833.0" y="740" width="230.0" height="62" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<path d="M858.0,769.0 V764.0 A7,7 0 0 1 872.0,764.0 V769.0" fill="none" stroke="#283541" stroke-width="2.2"/><rect x="854.0" y="769.0" width="22" height="17" rx="3" fill="#ffffff" stroke="#283541" stroke-width="2"/><circle cx="865.0" cy="776.0" r="2.3" fill="#283541"/><path d="M865.0,777.0 V781.0" stroke="#283541" stroke-width="2" stroke-linecap="round"/>
+<text x="893.0" y="768.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#17212b" text-anchor="start">Kubernetes Secret</text>
+<text x="893.0" y="788.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="start">payments-db</text>
+<rect x="1240" y="740" width="200" height="62" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<rect x="1258" y="759.0" width="28" height="24" rx="3.5" fill="#ffffff" stroke="#283541" stroke-width="2"/><path d="M1258,766.0 H1286" stroke="#283541" stroke-width="2"/><circle cx="1262.5" cy="762.5" r="1.3" fill="#283541"/><circle cx="1266.5" cy="762.5" r="1.3" fill="#283541"/><path d="M1264,772.0 H1280 M1264,777.0 H1275" stroke="#283541" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1300" y="768.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#17212b" text-anchor="start">Your app Pod</text>
+<text x="1300" y="788.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">uses the password</text>
+<path d="M1063.0,771.0 L1220.5,771.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1232.0,771.0 L1219.0,777.5 L1219.0,764.5 Z" fill="#283541"/>
+<circle cx="1090.3" cy="754.0" r="11.5" fill="#283541"/>
+<text x="1090.3125" y="758.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+<text x="1107.8125" y="759.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#17212b" text-anchor="start">App Pod reads it</text>
+<path d="M1440.0,771.0 L1478.0,771.0 L1478.0,150.0 L948.0,150.0 L948.0,198.5" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M948.0,210.0 L941.5,197.0 L954.5,197.0 Z" fill="#283541"/>
+<text x="964.0" y="140" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#17212b" text-anchor="start">every 1h (</text>
+<text x="1024.25" y="140" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#17212b" text-anchor="start">refreshInterval</text>
+<text x="1141.671875" y="140" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#17212b" text-anchor="start">): back to step 4</text>
+</svg>
