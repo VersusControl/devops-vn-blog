@@ -1,6 +1,12 @@
 # Latest posts shown on the home page. All entries link to translated
 # English posts. Update as new folders are translated.
 
+- title: "Why Your Docker Image Is Much Bigger Than It Needs to Be"
+  subtitle: "Measure where the size of an image comes from, then cut a 1.3 GB Python image to 88 MB in four steps, and know what each step costs."
+  category: "Docker"
+  image: /assets/images/posts/docker-image-too-big/cover.svg
+  url: /docker-image-too-big/
+
 - title: "External Secrets Bug Lets Hackers Steal Every Secret in Your Cluster"
   subtitle: "How one secret store with no identity makes External Secrets Operator send its own token to a stranger, how to check your cluster in five minutes, and how to close it before a fix ships."
   category: "Security · Kubernetes"

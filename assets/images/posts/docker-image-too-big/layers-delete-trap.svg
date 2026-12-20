@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="The layers of the step 2 image, newest on top. RUN rm -rf data logs adds a 0 B layer that only marks the files as deleted, so a running container no longer sees data/ and logs/. Below it, RUN pip install is 30.3 MB and COPY . . is 157 MB and still holds the 120 MB database dump and 30 MB of logs. The python:3.13-trixie base layers are 1,127 MB. Every docker pull still downloads every layer, including the 157 MB one, so the image stays 1,315 MB.">
+<title>Deleting files in a later layer only hides them: the 157 MB COPY layer stays and every pull downloads it</title>
+<rect x="0" y="0" width="760" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="20" y="20" width="332" height="380" rx="14" fill="#eef2f6" stroke="#c3cdd8" stroke-width="1.5"/>
+<text x="36" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#526579" text-anchor="start" letter-spacing="1.2">STEP 2 IMAGE, NEWEST LAYER ON TOP</text>
+<rect x="40" y="60" width="292" height="66" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="186.0" y="90.0" font-family="Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#17212b" text-anchor="middle">RUN rm -rf data logs</text>
+<text x="186.0" y="112.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">0 B, marks files deleted</text>
+<rect x="40" y="140" width="292" height="56" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="186.0" y="163.0" font-family="Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#17212b" text-anchor="middle">RUN pip install</text>
+<text x="186.0" y="185.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">30.3 MB</text>
+<rect x="40" y="210" width="292" height="90" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="186.0" y="241.0" font-family="Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#17212b" text-anchor="middle">COPY . .</text>
+<text x="186.0" y="263.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">157 MB, still holds</text>
+<text x="99.1953125" y="281.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="start">data/</text>
+<text x="140.4609375" y="281.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">120 MB,</text>
+<text x="193.2265625" y="281.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="start">logs/</text>
+<text x="234.4921875" y="281.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">30 MB</text>
+<rect x="40" y="314" width="292" height="66" rx="12" fill="#ffffff" stroke="#283541" stroke-width="2"/>
+<text x="186.0" y="342.0" font-family="Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#17212b" text-anchor="middle">python:3.13-trixie</text>
+<text x="186.0" y="364.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">1,127 MB of base layers</text>
+<rect x="500" y="60" width="240" height="66" rx="12" fill="#f0f8f3" stroke="#1e7f4f" stroke-width="2"/>
+<text x="620.0" y="88.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Running container</text>
+<text x="546.09375" y="110.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="start">data/</text>
+<text x="587.359375" y="110.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">and</text>
+<text x="612.890625" y="110.0" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#526579" text-anchor="start">logs/</text>
+<text x="654.15625" y="110.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start">hidden</text>
+<rect x="500" y="216" width="240" height="78" rx="12" fill="#fcebee" stroke="#d1344b" stroke-width="2"/>
+<text x="620.0" y="241.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#17212b" text-anchor="middle">Every docker pull</text>
+<text x="620.0" y="263.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="middle">downloads every layer</text>
+<text x="620.0" y="281.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#d1344b" text-anchor="middle">image stays 1,315 MB</text>
+<path d="M332.0,93.0 L479.5,93.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M491.0,93.0 L478.0,99.5 L478.0,86.5 Z" fill="#283541"/>
+<text x="428.0" y="83.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="middle">hides files</text>
+<path d="M332.0,255.0 L479.5,255.0" fill="none" stroke="#283541" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M491.0,255.0 L478.0,261.5 L478.0,248.5 Z" fill="#283541"/>
+<text x="428.0" y="245.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="middle">still downloaded</text>
+<circle cx="510" cy="325.5" r="9" fill="none" stroke="#d1344b" stroke-width="1.5"/>
+<text x="510" y="330" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#d1344b" text-anchor="middle">!</text>
+<text x="526" y="330" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">A deleted </text>
+<text x="586.9375" y="330" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#17212b" text-anchor="start">.env</text>
+<text x="620.671875" y="330" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">or key</text>
+<text x="526" y="349" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#17212b" text-anchor="start">can still be extracted</text>
+</svg>

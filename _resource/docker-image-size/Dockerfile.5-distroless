@@ -1,0 +1,13 @@
+# Step 5: install in a build stage, ship only Python, the packages, and the app.
+FROM python:3.13-slim-trixie AS build
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir --target /app/packages -r requirements.txt
+
+FROM gcr.io/distroless/python3-debian13:nonroot
+WORKDIR /app
+COPY --from=build /app/packages /app/packages
+COPY app/ app/
+ENV PYTHONPATH=/app/packages
+# The image's entrypoint is python3, so the command starts with -m.
+CMD ["-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

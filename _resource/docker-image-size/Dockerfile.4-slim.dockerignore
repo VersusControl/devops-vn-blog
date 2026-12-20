@@ -1,0 +1,7 @@
+data/
+logs/
+.git/
+__pycache__/
+*.pyc
+.venv/
+Dockerfile.*

@@ -1,0 +1,7 @@
+# Step 2: try to shrink the image by deleting files in a later step. It doesn't work.
+FROM python:3.13-trixie
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+RUN rm -rf data logs /root/.cache/pip
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
