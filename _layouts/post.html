@@ -32,7 +32,7 @@ layout: base
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
             {% assign words = content | number_of_words %}
             {% assign minutes = words | divided_by: 200 | plus: 1 %}
-            · {{ minutes }} min read
+            <span>{{ minutes }} min read</span>
           </span>
         </div>
       </div>

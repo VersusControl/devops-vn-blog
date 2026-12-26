@@ -4,99 +4,94 @@ title: Topics
 permalink: /topics/
 ---
 
-<div class="topic-tabs" role="tablist">
-  <button class="topic-tab active" data-target="terraform">Terraform</button>
-  <button class="topic-tab" data-target="kubernetes">Kubernetes</button>
-  <button class="topic-tab" data-target="aws">AWS</button>
-  <button class="topic-tab" data-target="azure">Azure</button>
-  <button class="topic-tab" data-target="prometheus">Prometheus</button>
-  <button class="topic-tab" data-target="service-mesh">Service Mesh</button>
-  <button class="topic-tab" data-target="networking">Networking</button>
-  <button class="topic-tab" data-target="linux">Linux Tips</button>
-  <button class="topic-tab" data-target="devops">DevOps</button>
+{% capture topic_rows %}{% for topic in site.data.topics %}{% include topic-posts.html topic=topic %}{% if topic_posts.size > 0 %}<li><a href="#{{ topic.slug }}">{{ topic.name }}</a><span class="topic-row-text">{{ topic.description }}</span><span class="topic-row-count">{{ topic_posts.size }} post{% if topic_posts.size != 1 %}s{% endif %}</span></li>{% endif %}{% endfor %}{% endcapture %}
+{% capture topic_switch %}{% for topic in site.data.topics %}{% include topic-posts.html topic=topic %}{% if topic_posts.size > 0 %}<li><a href="#{{ topic.slug }}">{{ topic.name }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+
+<div class="tags-page topics-page">
+<script>document.documentElement.classList.add('has-js');</script>
+<div class="tags-index" id="all-topics">
+<p class="tags-intro">Pick a topic to see its series and posts. Looking for something narrower? <a href="{{ '/tags/' | relative_url }}">Browse all tags</a>.</p>
+<ul class="topic-rows">{{ topic_rows }}</ul>
 </div>
-
+<nav class="topic-switch" aria-label="Topics">
+<a class="tag-back" href="#all-topics">← All topics</a>
+<ul>{{ topic_switch }}</ul>
+</nav>
+{% for topic in site.data.topics %}
+{% include topic-posts.html topic=topic %}
+{% if topic_posts.size > 0 %}
+{% assign posts = topic_posts | sort: "date" | reverse %}
+{% assign series_count = 0 %}
+{% assign chapter_count = 0 %}
+{% assign listed = "" | split: "" %}
+{% capture series_rows %}{% for s in site.data.series %}{% assign chapters = site.articles | where: "series", s.key %}{% assign tagged = posts | where: "series", s.key %}{% assign twice = tagged.size | times: 2 %}{% if twice > chapters.size %}{% assign series_count = series_count | plus: 1 %}{% assign chapter_count = chapter_count | plus: tagged.size %}{% assign listed = listed | push: s.key %}
+<article class="series-row series-row--compact">
+<a class="series-row-cover" href="{{ s.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ s.cover | relative_url }}" alt="" loading="lazy"></a>
+<div>
+<h4 class="series-row-title"><a href="{{ s.url | relative_url }}">{{ s.title }}</a></h4>
+<p class="series-row-summary">{{ s.summary }}</p>
+<p class="series-row-meta"><span>{{ s.level }}</span><span>{{ chapters.size }} chapter{% if chapters.size != 1 %}s{% endif %}</span>{% if s.status %}<span class="series-row-status">{{ s.status }}</span>{% endif %}</p>
+</div>
+</article>{% endif %}{% endfor %}{% endcapture %}
+<section class="tag-posts" id="{{ topic.slug }}">
+<h2 tabindex="-1">{{ topic.name }}</h2>
+<p class="topic-description">{{ topic.description }}</p>
+<p class="tag-total">{{ posts.size }} post{% if posts.size != 1 %}s{% endif %}{% if series_count > 0 %}, {% if chapter_count == posts.size %}all{% else %}{{ chapter_count }}{% endif %} in {% if series_count == 1 %}one series{% else %}{{ series_count }} series{% endif %}{% endif %}</p>
+{% if series_count > 0 %}
+<h3>Series</h3>
+<div class="topic-series">{{ series_rows }}</div>
+{% endif %}
+{% if chapter_count < posts.size %}
+<h3>Posts</h3>
+<ul class="tag-post-list">{% for post in posts %}{% unless post.series and listed contains post.series %}<li><div class="topic-post"><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.subtitle %}<span class="tag-post-note topic-post-sub">{{ post.subtitle }}</span>{% endif %}{% if post.series %}{% assign s = site.data.series | where: "key", post.series | first %}<span class="tag-post-note">{{ s.title | default: post.series }}{% if post.part %}, chapter {{ post.part }}{% endif %}</span>{% endif %}</div><time class="tag-post-note" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time></li>{% endunless %}{% endfor %}</ul>
+{% endif %}
+</section>
+{% endif %}
+{% endfor %}
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-  var tabs = document.querySelectorAll('.topic-tab');
-  var panels = document.querySelectorAll('.topic-panel');
-  if (!tabs.length || !panels.length) return;
-  function activate(id) {
-    tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.target === id); });
-    panels.forEach(function (p) { p.classList.toggle('active', p.id === id); });
+(function () {
+  var root = document.querySelector('.topics-page');
+  var index = document.getElementById('all-topics');
+  var links = root.querySelectorAll('.topic-switch li a');
+  var pageTitle = document.title;
+  var open = null;
+  var listScroll = 0;
+  var lastLink = null;
+
+  // An unknown hash, such as an old topic with no posts, shows the overview.
+  function sectionFromHash() {
+    var target = document.getElementById(location.hash.slice(1));
+    return target && target.classList.contains('tag-posts') ? target : null;
   }
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      activate(t.dataset.target);
-      history.replaceState(null, '', '#' + t.dataset.target);
-      t.scrollIntoView({ block: 'nearest', inline: 'center' });
+
+  function show(moveFocus) {
+    var next = sectionFromHash();
+    if (next === open) return;
+    if (open) open.classList.remove('is-open');
+    if (next) next.classList.add('is-open');
+    root.classList.toggle('is-tag', !!next);
+    open = next;
+    links.forEach(function (link) {
+      if (next && link.hash === '#' + next.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
     });
+    document.title = next ? next.querySelector('h2').textContent + ' | ' + pageTitle : pageTitle;
+    if (!moveFocus) return;
+    if (next) {
+      window.scrollTo(0, 0);
+      next.querySelector('h2').focus({ preventScroll: true });
+    } else {
+      window.scrollTo(0, listScroll);
+      (lastLink || index.querySelector('.topic-rows a')).focus({ preventScroll: true });
+    }
+  }
+
+  index.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="#"]');
+    if (link) { lastLink = link; listScroll = window.scrollY; }
   });
-  var hash = (location.hash || '').replace('#', '');
-  var valid = Array.prototype.some.call(panels, function (p) { return p.id === hash; });
-  activate(valid ? hash : 'terraform');
-});
+  window.addEventListener('hashchange', function () { show(true); });
+  show(false);
+})();
 </script>
-
-<section class="topic-section topic-panel active" id="terraform">
-<h2>Terraform</h2>
-<p>A complete Infrastructure as Code series: from the fundamentals of IaC to backends, CI/CD pipelines, blue/green and A/B testing deployments, multi-cloud, and securing state.</p>
-{% assign posts = site.articles | where_exp: "post", "post.tags contains 'terraform'" | sort: "date" | reverse %}
-{% if posts.size > 0 %}<div class="topic-cards">{% for post in posts %}<a class="topic-card" href="{{ post.url | relative_url }}">{% if post.image %}<div class="topic-card-image"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>{% else %}<div class="topic-card-image topic-card-placeholder"></div>{% endif %}<div class="topic-card-body"><time class="topic-card-date">{{ post.date | date: "%b %d, %Y" }}</time><h3 class="topic-card-title">{{ post.title }}</h3></div></a>{% endfor %}</div>{% else %}<p class="topic-empty">Articles coming soon.</p>{% endif %}
-</section>
-
-<section class="topic-section topic-panel" id="kubernetes">
-<h2>Kubernetes</h2>
-<p>Core concepts and hands-on practice for running workloads on Kubernetes, GitOps with ArgoCD, and day-to-day operational tips.</p>
-{% assign posts = site.articles | where_exp: "post", "post.tags contains 'kubernetes'" | sort: "date" | reverse %}
-{% if posts.size > 0 %}<div class="topic-cards">{% for post in posts %}<a class="topic-card" href="{{ post.url | relative_url }}">{% if post.image %}<div class="topic-card-image"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>{% else %}<div class="topic-card-image topic-card-placeholder"></div>{% endif %}<div class="topic-card-body"><time class="topic-card-date">{{ post.date | date: "%b %d, %Y" }}</time><h3 class="topic-card-title">{{ post.title }}</h3></div></a>{% endfor %}</div>{% else %}<p class="topic-empty">Articles coming soon.</p>{% endif %}
-</section>
-
-<section class="topic-section topic-panel" id="aws">
-<h2>AWS</h2>
-<p>Building and operating infrastructure on AWS, including the AWS CDK, cloud computing fundamentals, and real-world architecture practice.</p>
-{% assign posts = site.articles | where_exp: "post", "post.tags contains 'aws'" | sort: "date" | reverse %}
-{% if posts.size > 0 %}<div class="topic-cards">{% for post in posts %}<a class="topic-card" href="{{ post.url | relative_url }}">{% if post.image %}<div class="topic-card-image"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>{% else %}<div class="topic-card-image topic-card-placeholder"></div>{% endif %}<div class="topic-card-body"><time class="topic-card-date">{{ post.date | date: "%b %d, %Y" }}</time><h3 class="topic-card-title">{{ post.title }}</h3></div></a>{% endfor %}</div>{% else %}<p class="topic-empty">Articles coming soon.</p>{% endif %}
-</section>
-
-<section class="topic-section topic-panel" id="azure">
-<h2>Azure</h2>
-<p>Getting started with Microsoft Azure for cloud infrastructure.</p>
-{% assign posts = site.articles | where_exp: "post", "post.tags contains 'azure'" | sort: "date" | reverse %}
-{% if posts.size > 0 %}<div class="topic-cards">{% for post in posts %}<a class="topic-card" href="{{ post.url | relative_url }}">{% if post.image %}<div class="topic-card-image"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>{% else %}<div class="topic-card-image topic-card-placeholder"></div>{% endif %}<div class="topic-card-body"><time class="topic-card-date">{{ post.date | date: "%b %d, %Y" }}</time><h3 class="topic-card-title">{{ post.title }}</h3></div></a>{% endfor %}</div>{% else %}<p class="topic-empty">Articles coming soon.</p>{% endif %}
-</section>
-
-<section class="topic-section topic-panel" id="prometheus">
-<h2>Prometheus</h2>
-<p>Monitoring from the ground up: installing Prometheus, the Node Exporter, and the formulas behind CPU, memory, and disk-usage prediction.</p>
-{% assign posts = site.articles | where_exp: "post", "post.tags contains 'prometheus'" | sort: "date" | reverse %}
-{% if posts.size > 0 %}<div class="topic-cards">{% for post in posts %}<a class="topic-card" href="{{ post.url | relative_url }}">{% if post.image %}<div class="topic-card-image"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>{% else %}<div class="topic-card-image topic-card-placeholder"></div>{% endif %}<div class="topic-card-body"><time class="topic-card-date">{{ post.date | date: "%b %d, %Y" }}</time><h3 class="topic-card-title">{{ post.title }}</h3></div></a>{% endfor %}</div>{% else %}<p class="topic-empty">Articles coming soon.</p>{% endif %}
-</section>
-
-<section class="topic-section topic-panel" id="service-mesh">
-<h2>Service Mesh</h2>
-<p>Running a service mesh on Kubernetes with Istio.</p>
-{% assign posts = site.articles | where_exp: "post", "post.tags contains 'service-mesh'" | sort: "date" | reverse %}
-{% if posts.size > 0 %}<div class="topic-cards">{% for post in posts %}<a class="topic-card" href="{{ post.url | relative_url }}">{% if post.image %}<div class="topic-card-image"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>{% else %}<div class="topic-card-image topic-card-placeholder"></div>{% endif %}<div class="topic-card-body"><time class="topic-card-date">{{ post.date | date: "%b %d, %Y" }}</time><h3 class="topic-card-title">{{ post.title }}</h3></div></a>{% endfor %}</div>{% else %}<p class="topic-empty">Articles coming soon.</p>{% endif %}
-</section>
-
-<section class="topic-section topic-panel" id="networking">
-<h2>Networking</h2>
-<p>Networking fundamentals every DevOps engineer should know.</p>
-{% assign posts = site.articles | where_exp: "post", "post.tags contains 'networking'" | sort: "date" | reverse %}
-{% if posts.size > 0 %}<div class="topic-cards">{% for post in posts %}<a class="topic-card" href="{{ post.url | relative_url }}">{% if post.image %}<div class="topic-card-image"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>{% else %}<div class="topic-card-image topic-card-placeholder"></div>{% endif %}<div class="topic-card-body"><time class="topic-card-date">{{ post.date | date: "%b %d, %Y" }}</time><h3 class="topic-card-title">{{ post.title }}</h3></div></a>{% endfor %}</div>{% else %}<p class="topic-empty">Articles coming soon.</p>{% endif %}
-</section>
-
-<section class="topic-section topic-panel" id="linux">
-<h2>Linux Tips</h2>
-<p>Short, practical Linux tips for everyday work.</p>
-{% assign posts = site.articles | where_exp: "post", "post.tags contains 'linux'" | sort: "date" | reverse %}
-{% if posts.size > 0 %}<div class="topic-cards">{% for post in posts %}<a class="topic-card" href="{{ post.url | relative_url }}">{% if post.image %}<div class="topic-card-image"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>{% else %}<div class="topic-card-image topic-card-placeholder"></div>{% endif %}<div class="topic-card-body"><time class="topic-card-date">{{ post.date | date: "%b %d, %Y" }}</time><h3 class="topic-card-title">{{ post.title }}</h3></div></a>{% endfor %}</div>{% else %}<p class="topic-empty">Articles coming soon.</p>{% endif %}
-</section>
-
-<section class="topic-section topic-panel" id="devops">
-<h2>DevOps</h2>
-<p>General DevOps practices, tooling, and workflows across containers, CI/CD, and cloud.</p>
-{% assign posts = site.articles | where_exp: "post", "post.tags contains 'devops'" | sort: "date" | reverse %}
-{% if posts.size > 0 %}<div class="topic-cards">{% for post in posts %}<a class="topic-card" href="{{ post.url | relative_url }}">{% if post.image %}<div class="topic-card-image"><img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy"></div>{% else %}<div class="topic-card-image topic-card-placeholder"></div>{% endif %}<div class="topic-card-body"><time class="topic-card-date">{{ post.date | date: "%b %d, %Y" }}</time><h3 class="topic-card-title">{{ post.title }}</h3></div></a>{% endfor %}</div>{% else %}<p class="topic-empty">Articles coming soon.</p>{% endif %}
-</section>
+</div>

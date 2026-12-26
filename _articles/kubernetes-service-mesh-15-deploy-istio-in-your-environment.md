@@ -7,7 +7,7 @@ part: 15
 date: 2026-11-17
 author: Quan Huynh
 subtitle: "Install Istio with Helm the way you would for a real cluster, run two control planes side by side, upgrade from 1.31 to 1.32 by moving a revision tag, and roll back by moving the tag back."
-tags: [kubernetes, istio, service-mesh, helm, upgrades]
+tags: [kubernetes, istio, service-mesh, helm, upgrade]
 image: /assets/images/posts/kubernetes-service-mesh-15-deploy-istio-in-your-environment/cover.svg
 ---
 

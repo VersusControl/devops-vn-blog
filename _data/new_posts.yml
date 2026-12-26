@@ -1,5 +1,18 @@
-# Latest posts shown on the home page. All entries link to translated
-# English posts. Update as new folders are translated.
+# Posts for "Latest" on the home page, newest first. The first entry is the large
+# one, the next six are rows, and later entries stay here but aren't shown.
+# The date, series, and chapter come from the article that matches `url`.
+
+- title: "The AWS Organization We Built Fast"
+  subtitle: "We follow the attacker through our five AWS accounts, from the website to the customer data."
+  category: "AWS security"
+  image: /assets/images/posts/aws-security-claude-02-the-aws-organization-we-built-fast/cover.svg
+  url: /aws-security-claude-02-the-aws-organization-we-built-fast/
+
+- title: "The Day We Got Hacked"
+  subtitle: "An attacker came in through our public website. A customer noticed before we did."
+  category: "AWS security"
+  image: /assets/images/posts/aws-security-claude-01-the-day-we-got-hacked/cover.svg
+  url: /aws-security-claude-01-the-day-we-got-hacked/
 
 - title: "Why Your Docker Image Is Much Bigger Than It Needs to Be"
   subtitle: "Measure where the size of an image comes from, then cut a 1.3 GB Python image to 88 MB in four steps, and know what each step costs."
@@ -9,19 +22,19 @@
 
 - title: "External Secrets Bug Lets Hackers Steal Every Secret in Your Cluster"
   subtitle: "How one secret store with no identity makes External Secrets Operator send its own token to a stranger, how to check your cluster in five minutes, and how to close it before a fix ships."
-  category: "Security · Kubernetes"
+  category: "Kubernetes security"
   image: /assets/images/posts/external-secrets-bug-steal-every-secret/cover.svg
   url: /external-secrets-bug-steal-every-secret/
 
 - title: "Deleting a Leaked Secret from Git Doesn't Remove It"
   subtitle: "Why a deleted key is still in your repository, how anyone can find it with one command, and the order that fixes the leak: rotate the key first, then clean history only if you need to."
-  category: "Security · Git"
+  category: "Git security"
   image: /assets/images/posts/git-leaked-secret-history/cover.svg
   url: /git-leaked-secret-history/
 
 - title: "How Hackers Can Attack Your Computer Through Claude Code While You Sleep"
   subtitle: "Six ways an attacker can turn an unattended Claude Code session in bypass mode into access to your computer, and the setting that closes each one."
-  category: "Security · Claude Code"
+  category: "AI security"
   image: /assets/images/posts/claude-code-attack-while-you-sleep/cover.svg
   url: /claude-code-attack-while-you-sleep/
 

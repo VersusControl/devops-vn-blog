@@ -7,7 +7,7 @@ part: 8
 date: 2026-09-18
 author: Quan Huynh
 subtitle: "Combine an image, configuration, credentials, storage, health probes, and a Service into a working local Task API deployment."
-tags: [kubernetes, kind, deployments, ghcr, configmaps, secrets, storage]
+tags: [kubernetes, kind, deployment, ghcr, configmaps, secrets, storage]
 image: /assets/images/posts/kubernetes-basics-08-complete-task-api-deployment-on-kind/cover.svg
 ---
 

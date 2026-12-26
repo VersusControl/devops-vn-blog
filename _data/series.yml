@@ -1,82 +1,116 @@
-# Ordered list of series shown on the /series/ index page.
+# Series shown on the /series/ page, in learning order. The page groups them by
+# `group`, so keep series of the same group next to each other.
 # `key` must match the `series` front matter value used by the articles so the
 # chapters can be pulled dynamically. `url` points to the series landing page.
-
-- title: "Docker Basics"
-  key: "Docker Basics"
-  url: /docker-series/
-  cover: /assets/images/series/docker-series.svg
-  category: "Containers"
-  blurb: "A hands-on introduction to Docker — images, containers, Dockerfiles, networking, volumes, and Compose — capped off by containerizing a real multi-service application."
-  
-- title: "Docker Advanced"
-  key: "Docker Advanced"
-  url: /docker-advanced-series/
-  cover: /assets/images/series/docker-advanced-series.svg
-  category: "Containers · Production"
-  blurb: "Take Docker beyond the local machine: production image builds, security, multi-platform delivery, container operations, CI/CD, and a practical path to Kubernetes."
-
-- title: "Kubernetes Basics"
-  key: "Kubernetes Basics"
-  url: /kubernetes-basics-series/
-  cover: /assets/images/series/kubernetes-basics-series.svg
-  category: "Kubernetes"
-  blurb: "Learn Kubernetes from the ground up with Kind: understand core resources, publish a container image to GitHub Container Registry, and deploy a working application locally."
-
-- title: "Kubernetes Advanced: Service Mesh"
-  key: "Kubernetes Advanced: Service Mesh"
-  url: /kubernetes-service-mesh-series/
-  cover: /assets/images/series/kubernetes-service-mesh-series.svg
-  category: "Kubernetes · Service Mesh"
-  blurb: "Learn Istio by running it on a local Kind cluster: gateways, traffic routing, resilience, mTLS and authorization, observability, the Gateway API, and installing Istio in your own environment."
-
-- title: "Mastering Terraform"
-  key: "Terraform Series"
-  url: /terraform-series/
-  cover: /assets/images/series/terraform-series.svg
-  category: "Infrastructure as Code"
-  blurb: "A hands-on journey through Terraform — from IaC basics to modules, backends, CI/CD, deployment strategies, multi-cloud, security, and state management. Every part uses practical AWS examples."
-
-- title: "Banking Infrastructure on Cloud"
-  key: "Banking Infrastructure on Cloud"
-  url: /vikki-banking-infrastructure-on-cloud/
-  cover: /assets/images/series/vikki-banking-series.svg
-  category: "Case Study · AWS"
-  blurb: "The infrastructure architecture of a banking system on AWS, drawn from lessons learned building the Vikki digital bank — account management, networking, and Kubernetes at scale."
-
-- title: "ArgoCD"
-  key: "ArgoCD"
-  url: /argocd-series/
-  cover: /assets/images/series/argocd-series.svg
-  category: "GitOps · Kubernetes"
-  blurb: "Continuous delivery on Kubernetes with Argo CD — deploying and managing the Book Info microservices application the GitOps way."
-
-- title: "Helm"
-  key: "Helm"
-  url: /helm-series/
-  cover: /assets/images/series/helm-series.svg
-  category: "Kubernetes · Packaging"
-  blurb: "A beginner-friendly guide to Helm 4, the package manager for Kubernetes — from your first release to templating, values, dependencies, upgrades, and packaging the Book Info app as your own chart."
-
-- title: "Networking for DevOps"
-  key: "Networking for DevOps"
-  url: /networking-series/
-  cover: /assets/images/series/networking-series.svg
-  category: "Networking"
-  blurb: "The essential networking concepts DevOps engineers use day to day — the OSI model and protocols through subnetting, routing, DNS, VPNs, and Linux networking tools."
-
-- title: "AWS CDK"
-  key: "AWS CDK"
-  url: /aws-cdk-series/
-  cover: /assets/images/series/aws-cdk-series.svg
-  category: "Infrastructure as Code"
-  blurb: "Define cloud infrastructure in real programming languages with the AWS Cloud Development Kit — from the basics to constructs, stacks, testing, CI/CD, and shipping a real serverless application."
+# `level` is Beginner, Intermediate or Advanced. `summary` is one sentence of at
+# most 110 characters. Add `status: "In progress"` while chapters are still coming.
 
 - title: "Cloud Computing"
   key: "Cloud Computing"
   url: /cloud-computing-series/
   cover: /assets/images/series/cloud-computing-series.svg
-  category: "Cloud Fundamentals"
   blurb: "The ideas under every cloud: the NIST definition and deployment models, resource pools and IaaS/PaaS/SaaS, the five characteristics of a cloud, and the standards that let clouds work together."
+  group: "Foundations"
+  level: "Beginner"
+  summary: "What a cloud is, how it's built, and the standards that let different clouds work together."
 
+- title: "Networking for DevOps"
+  key: "Networking for DevOps"
+  url: /networking-series/
+  cover: /assets/images/series/networking-series.svg
+  blurb: "The essential networking concepts DevOps engineers use day to day — the OSI model and protocols through subnetting, routing, DNS, VPNs, and Linux networking tools."
+  group: "Foundations"
+  level: "Beginner"
+  summary: "The networking you use day to day: the OSI model, subnets, routing, DNS, VPNs, and Linux tools."
 
+- title: "Docker Basics"
+  key: "Docker Basics"
+  url: /docker-series/
+  cover: /assets/images/series/docker-series.svg
+  blurb: "A hands-on introduction to Docker — images, containers, Dockerfiles, networking, volumes, and Compose — capped off by containerizing a real multi-service application."
+  group: "Containers"
+  level: "Beginner"
+  summary: "Images, containers, Dockerfiles, networking, volumes, and Compose, ending with a real application."
+
+- title: "Docker Advanced"
+  key: "Docker Advanced"
+  url: /docker-advanced-series/
+  cover: /assets/images/series/docker-advanced-series.svg
+  blurb: "Take Docker beyond the local machine: production image builds, security, multi-platform delivery, container operations, CI/CD, and a practical path to Kubernetes."
+  group: "Containers"
+  level: "Intermediate"
+  summary: "Docker for production: smaller images, security, multi-platform builds, operations, and CI/CD."
+
+- title: "Kubernetes Basics"
+  key: "Kubernetes Basics"
+  url: /kubernetes-basics-series/
+  cover: /assets/images/series/kubernetes-basics-series.svg
+  blurb: "Learn Kubernetes from the ground up with Kind: understand core resources, publish a container image to GitHub Container Registry, and deploy a working application locally."
+  group: "Kubernetes"
+  level: "Beginner"
+  summary: "Learn the core resources on a local Kind cluster, then publish an image and deploy an application."
+
+- title: "Helm"
+  key: "Helm"
+  url: /helm-series/
+  cover: /assets/images/series/helm-series.svg
+  blurb: "A beginner-friendly guide to Helm 4, the package manager for Kubernetes — from your first release to templating, values, dependencies, upgrades, and packaging the Book Info app as your own chart."
+  group: "Kubernetes"
+  level: "Beginner"
+  summary: "Helm 4 from your first release to packaging the Book Info app as your own chart."
+
+- title: "ArgoCD"
+  key: "ArgoCD"
+  url: /argocd-series/
+  cover: /assets/images/series/argocd-series.svg
+  blurb: "Continuous delivery on Kubernetes with Argo CD — deploying and managing the Book Info microservices application the GitOps way."
+  group: "Kubernetes"
+  level: "Intermediate"
+  summary: "GitOps on Kubernetes with Argo CD: deploy and manage the Book Info microservices application."
+
+- title: "Kubernetes Advanced: Service Mesh"
+  key: "Kubernetes Advanced: Service Mesh"
+  url: /kubernetes-service-mesh-series/
+  cover: /assets/images/series/kubernetes-service-mesh-series.svg
+  blurb: "Learn Istio by running it on a local Kind cluster: gateways, traffic routing, resilience, mTLS and authorization, observability, the Gateway API, and installing Istio in your own environment."
+  group: "Kubernetes"
+  level: "Advanced"
+  summary: "Run Istio on a local Kind cluster: gateways, traffic routing, resilience, mTLS, and observability."
+
+- title: "Mastering Terraform"
+  key: "Terraform Series"
+  url: /terraform-series/
+  cover: /assets/images/series/terraform-series.svg
+  blurb: "A hands-on journey through Terraform — from IaC basics to modules, backends, CI/CD, deployment strategies, multi-cloud, security, and state management. Every part uses practical AWS examples."
+  group: "Infrastructure as Code"
+  level: "Beginner"
+  summary: "Terraform from the basics to modules, backends, CI/CD, and state, with practical AWS examples."
+
+- title: "AWS CDK"
+  key: "AWS CDK"
+  url: /aws-cdk-series/
+  cover: /assets/images/series/aws-cdk-series.svg
+  blurb: "Define cloud infrastructure in real programming languages with the AWS Cloud Development Kit — from the basics to constructs, stacks, testing, CI/CD, and shipping a real serverless application."
+  group: "Infrastructure as Code"
+  level: "Intermediate"
+  summary: "Define AWS infrastructure in a programming language, from first stack to a real serverless app."
+
+- title: "Banking Infrastructure on Cloud"
+  key: "Banking Infrastructure on Cloud"
+  url: /vikki-banking-infrastructure-on-cloud/
+  cover: /assets/images/series/vikki-banking-series.svg
+  blurb: "A reference design for running a digital bank on AWS: many accounts, one network, and Kubernetes at scale. It describes an example bank, not any real bank's system."
+  group: "AWS in Practice"
+  level: "Advanced"
+  status: "In progress"
+  summary: "A reference design for a digital bank on AWS: many accounts, one network, and Kubernetes at scale."
+
+- title: "Securing Enterprise Applications on AWS with Claude"
+  key: "Securing Enterprise Applications on AWS with Claude"
+  url: /aws-security-with-claude/
+  cover: /assets/images/series/aws-security-with-claude.svg
+  blurb: "Lantern, a fictional e-commerce platform, is hacked through its public website. This series follows its team as they retrace the attack, then close one gap at a time with AWS services and Claude."
+  group: "AWS in Practice"
+  level: "Intermediate"
+  status: "In progress"
+  summary: "Our shop is hacked through its website. We retrace the attack on AWS, then close each gap with Claude's help."

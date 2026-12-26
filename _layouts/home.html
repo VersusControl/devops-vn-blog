@@ -5,7 +5,7 @@ layout: base
 
   <a class="vikki-featured" href="{{ '/vikki-banking-infrastructure-on-cloud' | relative_url }}">
     <div class="vikki-featured-media">
-      <img src="{{ '/assets/images/posts/vikki-01-aws-account-management/cover.png' | relative_url }}" alt="Vikki — Banking Infrastructure on Cloud" loading="lazy">
+      <img src="{{ '/assets/images/posts/vikki-01-aws-account-management/cover.png' | relative_url }}" alt="Banking Infrastructure on Cloud" loading="lazy">
     </div>
     <div class="vikki-featured-body">
       <span class="vikki-eyebrow">Featured Series</span>
@@ -25,25 +25,26 @@ layout: base
       <h2 class="feed-heading">Latest</h2>
     </div>
     <div class="post-list">
-      {% for post in site.data.new_posts %}
+      {% for post in site.data.new_posts limit: 7 %}
       {% assign full = site.articles | where: "url", post.url | first %}
       {% assign thumb = full.image | default: post.image %}
-      <a class="post-row" href="{% if post.url contains '://' %}{{ post.url }}{% else %}{{ post.url | relative_url }}{% endif %}"{% if post.url contains '://' %} target="_blank" rel="noopener"{% endif %}>
-        <div class="post-row-body">
-          {% if post.category %}<span class="post-row-cat">{{ post.category }}</span>{% endif %}
-          <h3 class="post-row-title">{{ post.title }}</h3>
-          {% assign row_sub = post.subtitle | default: full.subtitle %}
-          {% if row_sub %}<p class="post-row-sub">{{ row_sub }}</p>{% endif %}
-          <div class="post-row-meta">Quan Huynh</div>
-        </div>
+      {% assign row_sub = post.subtitle | default: full.subtitle %}
+      <article class="post-row{% if forloop.first %} post-row--lead{% endif %}">
         {% if thumb %}
         <div class="post-row-thumb">
-          <img src="{{ thumb | relative_url }}" alt="{{ post.title }}" loading="lazy">
+          <img src="{{ thumb | relative_url }}" alt=""{% unless forloop.first %} loading="lazy"{% endunless %}>
         </div>
         {% endif %}
-      </a>
+        <div class="post-row-body">
+          {% if post.category %}<p class="post-row-cat">{{ post.category }}</p>{% endif %}
+          <h3 class="post-row-title"><a href="{% if post.url contains '://' %}{{ post.url }}{% else %}{{ post.url | relative_url }}{% endif %}"{% if post.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ post.title }}</a></h3>
+          {% if row_sub %}<p class="post-row-sub">{{ row_sub }}</p>{% endif %}
+          {% if full %}<p class="post-row-meta"><time datetime="{{ full.date | date: '%Y-%m-%d' }}">{{ full.date | date: "%b %d, %Y" }}</time>{% if full.series %}{% assign s = site.data.series | where: "key", full.series | first %}<span>{{ s.title | default: full.series }}{% if full.part %}, chapter {{ full.part }}{% endif %}</span>{% endif %}</p>{% endif %}
+        </div>
+      </article>
       {% endfor %}
     </div>
+    <a class="section-link post-list-more" href="{{ '/topics/' | relative_url }}">All posts by topic →</a>
   </section>
 
   <section class="feed">
@@ -65,7 +66,7 @@ layout: base
           <h3 class="featured-card-title">{{ post.title }}</h3>
           {% assign card_sub = post.subtitle | default: full.subtitle %}
           {% if card_sub %}<p class="featured-card-sub">{{ card_sub }}</p>{% endif %}
-          <div class="featured-card-meta">Quan Huynh{% if full.date %} · {{ full.date | date: "%b %d, %Y" }}{% endif %}</div>
+          <div class="featured-card-meta"><span>Quan Huynh</span>{% if full.date %}<time datetime="{{ full.date | date: '%Y-%m-%d' }}">{{ full.date | date: "%b %d, %Y" }}</time>{% endif %}</div>
         </div>
       </a>
       {% endfor %}
@@ -78,15 +79,8 @@ layout: base
       <a class="section-link" href="{{ '/topics' | relative_url }}">All topics →</a>
     </div>
     <div class="topic-links">
-      <a href="{{ '/topics' | relative_url }}#terraform">Terraform</a>
-      <a href="{{ '/topics' | relative_url }}#kubernetes">Kubernetes</a>
-      <a href="{{ '/topics' | relative_url }}#aws">AWS</a>
-      <a href="{{ '/topics' | relative_url }}#azure">Azure</a>
-      <a href="{{ '/topics' | relative_url }}#prometheus">Prometheus</a>
-      <a href="{{ '/topics' | relative_url }}#service-mesh">Service Mesh</a>
-      <a href="{{ '/topics' | relative_url }}#networking">Networking</a>
-      <a href="{{ '/topics' | relative_url }}#linux">Linux Tips</a>
-      <a href="{{ '/topics' | relative_url }}#devops">DevOps</a>
+      {% for topic in site.data.topics %}{% include topic-posts.html topic=topic %}{% if topic_posts.size > 0 %}<a href="{{ '/topics/' | relative_url }}#{{ topic.slug }}">{{ topic.name }}</a>
+      {% endif %}{% endfor %}
     </div>
   </section>
 
@@ -127,7 +121,7 @@ layout: base
     </a>
   </section>
 
-  <section class="feed feed--last">
+  <section class="feed">
     <div class="author-card">
       <img src="{{ '/assets/images/quan-huynh.svg' | relative_url }}" alt="Quan Huynh">
       <div>

@@ -7,7 +7,7 @@ part: 5
 date: 2026-08-31
 author: Quan Huynh
 subtitle: "Use a Deployment to maintain Task API replicas and change an image without replacing every Pod at once."
-tags: [kubernetes, deployments, rollouts, replicasets, workloads]
+tags: [kubernetes, deployment, rollouts, replicasets, workloads]
 image: /assets/images/posts/kubernetes-basics-05-deployments-and-rollouts/cover.svg
 ---
 

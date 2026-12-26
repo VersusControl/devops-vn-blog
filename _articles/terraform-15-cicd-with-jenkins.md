@@ -7,7 +7,7 @@ part: 15
 date: 2023-04-01
 author: Quan Huynh
 subtitle: "Set up a Jenkins pipeline for Terraform with credentials, the Terraform plugin, an S3 backend, and manual approval."
-tags: [terraform, iac, aws, cicd, jenkins]
+tags: [terraform, iac, aws, ci-cd, jenkins]
 image: /assets/images/posts/terraform-15-cicd-with-jenkins/01.png
 ---
 

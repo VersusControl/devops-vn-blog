@@ -1,0 +1,6 @@
+{%- comment -%} Sets topic_posts to every article with one of include.topic.tags. Used by /topics/ and the home page. {%- endcomment -%}
+{%- assign topic_posts = "" | split: "" -%}
+{%- for topic_tag in include.topic.tags -%}
+{%- assign tagged = site.articles | where_exp: "post", "post.tags contains topic_tag" -%}
+{%- assign topic_posts = topic_posts | concat: tagged | uniq -%}
+{%- endfor -%}

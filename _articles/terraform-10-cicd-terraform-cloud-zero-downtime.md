@@ -7,7 +7,7 @@ part: 10
 date: 2023-01-14
 author: Quan Huynh
 subtitle: "Build CI/CD with the Terraform Cloud VCS workflow, then use create_before_destroy for zero-downtime updates."
-tags: [terraform, iac, aws, cicd]
+tags: [terraform, iac, aws, ci-cd]
 image: /assets/images/posts/terraform-10-cicd-terraform-cloud-zero-downtime/01.png
 ---
 

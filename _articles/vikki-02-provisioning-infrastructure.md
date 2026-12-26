@@ -6,183 +6,290 @@ series_url: /vikki-banking-infrastructure-on-cloud/
 part: 2
 date: 2024-07-04
 author: Quan Huynh
-subtitle: "Using Infrastructure as Code to provision infrastructure across the many AWS accounts of a banking organization."
-tags: [aws, vikki, banking, terraform, iac]
-image: /assets/images/posts/vikki-02-provisioning-infrastructure/cover.png
+subtitle: "How one pipeline builds a dozen AWS accounts with Terraform: where the code lives, where the state lives, and how it gets in without a stored key."
+tags: [aws, banking, terraform, iac, ci-cd, security]
+image: /assets/images/posts/vikki-02-provisioning-infrastructure/cover.svg
 ---
 
-This part is about using Infrastructure as Code tools to provision infrastructure for the different AWS accounts that belong to a banking AWS Organization. A few important questions: Which IaC tool do we use? Should we create one Git repository or many to hold the IaC source code? How do we organize the project's directory structure? And what does the provisioning flow look like?
+The [last chapter](/vikki-01-aws-account-management/) ended with a dozen empty AWS accounts. Now
+someone has to build networks, clusters, and databases in all of them, and keep `nonprod` and
+`prod` alike.
 
-## Infrastructure as Code
+Doing this by hand in the console goes wrong quickly. After a few months nobody can say why one
+subnet differs between two environments, or who changed it. Another common shortcut is worse: a
+pipeline that stores an administrator key for every account. Whoever steals those keys controls
+all of the bank's accounts.
 
-To briefly explain: Infrastructure as Code is the practice of using source code to define and provision infrastructure instead of creating it manually in the AWS Console. For a large infrastructure, provisioning manually through the Console is very hard to manage and replicate across environments. In the case of banking infrastructure — which is both large and spread across many accounts — using IaC is absolutely necessary.
+This chapter describes a setup that avoids both problems. By the end you will be able to:
 
-There are many IaC tools: Terraform, AWS CDK, Pulumi, and so on. We use Terraform, so I'll describe how to use Terraform to provision infrastructure across multiple AWS accounts.
+- organize Terraform code for many accounts so that one mistake stays small;
+- keep Terraform's state safe, shared, and locked;
+- let one pipeline build every account with temporary credentials only;
+- explain where this design can still hurt you.
 
-## One Git repository or many?
+> **Note:** Updated in December 2026. The Terraform examples were checked with
+> `terraform validate` (Terraform 1.17.1, AWS provider 6.75.0). Nothing was deployed. Account IDs
+> and names are examples.
 
-The accounts mentioned in the [AWS Account Management](/vikki-01-aws-account-management/) part are named as follows:
+## Why Infrastructure as Code
 
-- networking-nonprod
-- workload-nonprod
-- operation-nonprod
-- observability-nonprod
-- data-nonprod
-- networking-prod
-- workload-prod
-- operation-prod
-- observability-prod
-- data-prod
+*Infrastructure as code* (IaC) means describing the servers, networks, and databases you want in
+text files, and letting a tool create them. This series uses [Terraform](https://developer.hashicorp.com/terraform).
+AWS CDK, OpenTofu, and Pulumi follow the same idea.
 
-Given the importance of the production environment, I suggest creating separate Git repositories for the nonprod and prod environments — for example: `nonprod-terraform` and `prod-terraform`.
+Two commands do most of the work. `terraform plan` compares the code with what exists and lists what
+would change. `terraform apply` makes those changes.
 
-## Directory structure
+For a bank, the main gain is the record. Every change is a pull request that shows who asked for
+it, who approved it, and what it changed in the code. An auditor can read that history. CloudTrail
+also records changes made in the console, but not why they were made or who approved them.
 
-Next, within each repository, we create a directory per account. If the nonprod environment has several sub-environments such as dev, uat, and staging, then inside each account directory we create an additional directory for each environment. An example structure:
+## How to Organize the Code
 
-```
-└── nonprod-terraform
-    ├── data-nonprod
-    │   ├── dev
-    │   └── uat
-    ├── networking-nonprod
-    │   ├── dev
-    │   └── uat
-    ├── observability-nonprod
-    │   ├── dev
-    │   └── uat
-    ├── operation-nonprod
-    │   ├── dev
-    │   └── uat
-    └── workload-nonprod
-        ├── dev
-        └── uat
-```
+Start with two repositories: `nonprod-terraform` and `prod-terraform`. Separate repositories let
+you give each its own reviewers and its own pipeline. A developer can merge a change for the test
+environment without having any rights over production code.
 
-Inside each environment directory we create a directory for each infrastructure component, such as vpc, eks, or rds:
+Inside a repository, the folders follow the accounts:
 
-```
-└── nonprod-terraform
-    ├── data-nonprod
-    │   ├── dev
-    │   │   ├── eks
-    │   │   ├── rds
-    │   │   └── vpc
-    │   └── uat
-    │       ├── eks
-    │       ├── rds
-    │       └── vpc
-    ├── networking-nonprod
-    │   ├── dev
-    │   └── uat
-    ├── observability-nonprod
-    │   ├── dev
-    │   └── uat
-    ├── operation-nonprod
-    │   ├── dev
-    │   └── uat
-    └── workload-nonprod
-        ├── dev
-        └── uat
+```text
+nonprod-terraform/
+├── modules/
+│   ├── vpc/
+│   └── eks/
+├── networking-nonprod/
+│   └── dev/
+│       └── vpc/
+├── workload-nonprod/
+│   ├── dev/
+│   │   ├── vpc/
+│   │   ├── eks/
+│   │   └── rds/
+│   └── uat/
+│       ├── vpc/
+│       ├── eks/
+│       └── rds/
+└── data-nonprod/
+    └── ...
 ```
 
-When Terraform provisions infrastructure, it creates a state file that maps the source code to the actual infrastructure. This file is usually created on the machine you use to run Terraform. If you work alone, that's fine — but when several people use the same source code to provision infrastructure, you need a mechanism to store the state file somewhere all team members can access when running Terraform. Terraform provides a mechanism called a Terraform Backend, which supports storing the state file in an AWS S3 bucket.
+The path reads like an address: account, environment, then component. The components here are `vpc`
+(the private network), `eks` (the Kubernetes cluster), and `rds` (the database). So
+`workload-nonprod/dev/rds` is the database of the development environment in the nonprod workload
+account. `uat` is the environment for user acceptance testing.
 
-![Terraform backend on S3](/assets/images/posts/vikki-02-provisioning-infrastructure/terraform-backend-s3.png)
+Code that several environments share goes in `modules/`. A *module* is a reusable group of
+resources, so `dev` and `uat` can be built from the same source with different sizes.
 
-As mentioned in the previous part, the Operation account is used to run CI/CD and Terraform tasks. In this account we create an S3 bucket to store state files. This bucket stores the infrastructure state of the other accounts provisioned with Terraform. Here is an example of declaring a Terraform Backend to create a VPC in the `data-nonprod` account:
+You run Terraform separately in each of the lowest folders. A mistake in `dev/rds` can break that
+database, but that run doesn't manage the network or the cluster. How far a mistake can spread is
+called the *blast radius*, and small folders limit it.
+
+The tradeoff is order. The cluster needs the network first, so someone, or the pipeline, has to
+apply `vpc` before `eks`. A few well-chosen folders per environment work better than fifty tiny
+ones.
+
+## Where Terraform Keeps Its State
+
+Terraform has to remember which real resource belongs to which piece of code. It writes this into a
+file called the *state*. If you lose the file, Terraform no longer knows what it built. If two
+people write to it at the same moment, it can end up wrong.
+
+So the state doesn't belong on a laptop. It goes into an S3 bucket in the Operation account, the one
+that runs the pipelines, with one state file per folder. The setting that tells Terraform where to
+keep the state is called a *backend*:
 
 ```hcl
 terraform {
+  required_version = ">= 1.11"
+
   backend "s3" {
-    bucket         = "nonprod-terraform-s3-backend"
-    key            = "data-nonprod/dev/vpc"
-    region         = "ap-southeast-1"
-    encrypt        = true
-    dynamodb_table = "nonprod-terraform-s3-backend"
+    bucket       = "example-bank-nonprod-tfstate"
+    key          = "workload-nonprod/dev/vpc/terraform.tfstate"
+    region       = "ap-southeast-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 ```
 
-Note the `key` attribute — this is the path where the state file is stored, so name the key to match the directory of the component you want to create, for example the rds component in the data-nonprod account:
+- `key` is the path inside the bucket. Make it match the folder, and nobody has to guess which
+  state file belongs to what.
+- `encrypt` stores the file encrypted. To use your own key from AWS KMS, the key management service,
+  add `kms_key_id` as well.
+- `use_lockfile` stops two runs from writing at the same time. The second one gets an error instead
+  of a damaged state.
 
-```hcl
-terraform {
-  backend "s3" {
-    bucket         = "nonprod-terraform-s3-backend"
-    key            = "data-nonprod/dev/rds"
-    region         = "ap-southeast-1"
-    encrypt        = true
-    dynamodb_table = "nonprod-terraform-s3-backend"
-  }
+![Three Terraform folders each write their own state file in one S3 bucket in the Operation account, and a second run on the rds folder gets an error because the first run holds the lock](/assets/images/posts/vikki-02-provisioning-infrastructure/terraform-state.svg)
+
+> **Note:** Older setups, including the first version of this article, use a DynamoDB table for the
+> lock. Terraform has
+> [deprecated that](https://developer.hashicorp.com/terraform/language/backend/s3#state-locking).
+> You can set both options while you migrate, then remove `dynamodb_table`.
+
+Treat the state bucket like a password store, because the state can contain database passwords and
+other secrets in plain text. Encrypt it with a KMS key, and give access only to the pipeline, not to
+every developer. Also turn on S3 versioning, which keeps older copies of each file, so you can go
+back if the state gets damaged.
+
+## How One Pipeline Reaches Every Account
+
+The pipeline runs in one place but has to build in many accounts. AWS solves this with *IAM roles*.
+A role is a set of permissions without a password. A person or program that is allowed to *assume*
+the role gets temporary credentials, which expire by themselves.
+
+The design uses two roles:
+
+1. `terraform-pipeline` in the Operation account. It can only read and write the state and assume
+   the second role.
+2. `terraform-deploy` in every other account. It can build things there, and only the first role can
+   assume it.
+
+Each environment has its own pair. The pipeline of `nonprod-terraform` uses the role in
+`operation-nonprod` and can only enter nonprod accounts. Production has a separate pipeline role in
+`operation-prod`. A stolen nonprod session can't reach production.
+
+![A GitHub job uses a signed OIDC token to enter the terraform-pipeline role, which assumes terraform-deploy in the networking, workload and data accounts to build there with temporary credentials](/assets/images/posts/vikki-02-provisioning-infrastructure/pipeline-roles.svg)
+
+### Step 1: The Pipeline Proves Who It Is
+
+The pipeline has to assume the first role without a stored key. GitHub Actions and GitLab can both
+do this with *OpenID Connect* (OIDC), a standard way for one system to prove an identity to another.
+The examples here use GitHub. For each job, GitHub issues a short-lived signed token that says "this
+is a job from this repository, for this environment". AWS checks the token and hands out temporary
+credentials, so there is no long-lived AWS key in the pipeline.
+
+Every role has a *trust policy*, which says who may assume it. This one, on `terraform-pipeline`,
+decides which jobs may enter:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::111111111111:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": "repo:example-bank/nonprod-terraform:environment:nonprod"
+        }
+      }
+    }
+  ]
 }
 ```
 
-## The provisioning flow
+`Federated` names GitHub as the issuer of the token, and `aud` checks that the token was made for
+AWS. The `sub` line matters most, because it names the one repository and environment that may use
+the role. Never leave it out or widen it to `repo:*`. That would open the role to any GitHub
+repository in the world.
 
-To provision infrastructure, we run tasks from the Operation account. In the Operation account, we create an IAM Role with permissions to access S3, DynamoDB, and KMS. The purpose of this IAM Role is to store the infrastructure state files of other accounts into the S3 bucket.
+> **Warning:** Repositories created after July 15, 2026 use a longer format that includes ID
+> numbers, such as `repo:example-bank@123456/nonprod-terraform@456789:environment:nonprod`. If the
+> pipeline gets "access denied", compare your policy with the
+> [current format](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims).
 
-After creating the IAM Role in the Operation account, we use the "Assume Role Cross Account" feature to obtain the credentials of another account. This lets us run provisioning tasks from the Operation account while using the permissions of the target account.
+### Step 2: The Pipeline Enters the Target Account
 
-![Assume role cross account](/assets/images/posts/vikki-02-provisioning-infrastructure/assume-role-cross-account.png)
+In the workload account, the trust policy of `terraform-deploy` names exactly one caller, the
+pipeline role in the Operation account:
 
-For example, in the Operation account we create an IAM Role named `nonprod-terraform-operation`. Before running Terraform, we use the Operation account's user to run the following command to obtain a token:
-
-```bash
-export JSON=$(aws sts assume-role --role-arn arn:aws:iam::0123456789:role/nonprod-terraform-operation --role-session-name "execution")
-export AWS_ACCESS_KEY_ID=$(echo ${JSON} | jq --raw-output ".Credentials[\"AccessKeyId\"]")
-export AWS_SECRET_ACCESS_KEY=$(echo ${JSON} | jq --raw-output ".Credentials[\"SecretAccessKey\"]")
-export AWS_SESSION_TOKEN=$(echo ${JSON} | jq --raw-output ".Credentials[\"SessionToken\"]")
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::111111111111:role/terraform-pipeline"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
 ```
 
-This token has access to S3 in the Operation account (by default the token lasts 15 minutes). In addition, this token identifies a temporary user who has permission to assume roles in other accounts. For example, with the CLI command above, the temporary user created is named `execution`. That name is specified via the `--role-session-name` parameter in the `aws sts assume-role` command. The full ARN (Amazon Resource Name) looks like this:
-
-```
-arn:aws:sts::0123456789:assumed-role/nonprod-terraform-operation/execution
-```
-
-Next, in the other accounts, we create an IAM Role with just enough permissions to provision infrastructure there. Remember to grant only the minimum necessary permissions and follow AWS's [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html). For example, in the `data-nonprod` account we create an IAM Role named `nonprod-terraform-operation`, and then we allow `arn:aws:sts::0123456789:assumed-role/nonprod-terraform-operation/execution` to assume that role.
-
-Finally, in Terraform we declare the AWS Provider as follows, in the `data-nonprod/dev/vpc` directory:
+Terraform assumes this role itself. Each folder has a *provider* block, which tells Terraform which
+region and account to work in:
 
 ```hcl
-terraform {
-  backend "s3" {
-    bucket         = "nonprod-terraform-s3-backend"
-    key            = "data-nonprod/dev/vpc"
-    region         = "ap-southeast-1"
-    encrypt        = true
-    dynamodb_table = "nonprod-terraform-s3-backend"
-  }
-}
-
 provider "aws" {
+  region              = "ap-southeast-1"
+  allowed_account_ids = ["222222222222"]
+
   assume_role {
-    role_arn = "arn:aws:iam::<data-nonprod-account-id>:role/nonprod-terraform-operation"
+    role_arn     = "arn:aws:iam::222222222222:role/terraform-deploy"
+    session_name = "terraform"
   }
 }
 ```
 
-Similarly for other accounts, for example `networking-nonprod`, in the `networking-nonprod/uat/rds` directory:
+`role_arn` is the role to assume, and `session_name` is the name that appears in the CloudTrail logs.
+`allowed_account_ids` is a safety check. If the role leads to an account that isn't on this list,
+Terraform stops instead of building in the wrong place. It can't help if someone copies a folder and
+forgets to change both values, so check them in review.
 
-```hcl
-terraform {
-  backend "s3" {
-    bucket         = "nonprod-terraform-s3-backend"
-    key            = "networking-nonprod/uat/rds"
-    region         = "ap-southeast-1"
-    encrypt        = true
-    dynamodb_table = "nonprod-terraform-s3-backend"
-  }
-}
+## From Pull Request to Production
 
-provider "aws" {
-  assume_role {
-    role_arn = "arn:aws:iam::<networking-nonprod-account-id>:role/nonprod-terraform-operation"
-  }
-}
+With both roles in place, a change takes the same path every time:
+
+![A change goes from pull request to plan, review, merge and apply; the review stops a plan that destroys a database, and production needs a second approval](/assets/images/posts/vikki-02-provisioning-infrastructure/change-path.svg)
+
+1. A developer changes a folder and opens a pull request.
+2. The pipeline finds the changed folders and runs `terraform plan` in each.
+3. A colleague reviews the code and the plan. "1 to destroy" on a database is a reason to stop.
+4. After the merge, the pipeline runs `terraform apply`. For production, a second person approves
+   first.
+
+For step 2, one line of shell finds the changed folders:
+
+```sh
+git diff --name-only origin/main...HEAD | xargs -n1 dirname | sort -u
 ```
 
-For convenience, the token-fetching steps can be automated through CI/CD. When the pipeline runs, we run a script to detect which directories changed, then step into those directories to run Terraform. For example, when using GitHub Actions, we can use the *tj-actions/changed-files* action to determine the changed directories.
+It lists the files that differ from the `main` branch, keeps only their folder names, and removes
+duplicates. If the list includes a folder under `modules/`, plan every folder that uses that module,
+because the command can't find those for you.
 
-In the next part, I'll talk about networking for multiple AWS accounts.
+Many teams use a ready-made GitHub action for this step, which adds a risk. In March 2025,
+attackers changed the popular `tj-actions/changed-files` action so that it
+[printed the secrets of the pipelines using it](https://nvd.nist.gov/vuln/detail/CVE-2025-30066)
+into their logs. A Terraform pipeline can change every account it reaches, so use as few third-party
+actions in it as you can. Pin the ones you keep to a full commit hash, because a version tag can be
+moved to different code.
+
+## Where This Can Still Hurt You
+
+- **`terraform-deploy` can do a lot.** It has to create roles, networks, and databases. Allow only
+  the services each account uses, and protect the pipeline that can assume it as carefully as
+  production itself.
+- **Long runs can expire.** The pipeline's session lasts
+  [one hour by default](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html).
+  A large database change can take longer and then fail halfway. You can raise the role's maximum
+  session time, but smaller folders are the better fix.
+- **A plan also runs code.** `terraform plan` on a pull request executes that branch before anyone
+  has reviewed it. Give pull requests their own read-only role, and allow `terraform-deploy` only
+  after the merge.
+- **Console changes cause drift.** If someone fixes something by hand, the code no longer matches
+  the account. Run `terraform plan` every night and report any difference.
+- **Some pieces must exist first.** The pipeline can't run without the state bucket and the
+  pipeline role. Create them once from a small separate folder, and write down how. Each new
+  account also needs its `terraform-deploy` role before the pipeline can enter.
+
+## Summary
+
+- Nonprod and prod have separate repositories. The folders follow the accounts, and each one is
+  small enough to limit a mistake.
+- The state lives in S3, versioned, encrypted, and locked with `use_lockfile`. Only the pipeline
+  reads it.
+- The pipeline proves who it is with OIDC, assumes `terraform-pipeline`, and from there assumes
+  `terraform-deploy` in the target account. It stores no long-lived AWS key.
+- A colleague reviews every plan before the change is applied.
+
+The pipeline can now build in every account, but the networks inside them aren't connected yet. The
+[next chapter](/vikki-03-networking/) connects them and decides how traffic enters and leaves the
+bank.

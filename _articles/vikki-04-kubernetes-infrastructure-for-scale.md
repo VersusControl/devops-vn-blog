@@ -6,98 +6,292 @@ series_url: /vikki-banking-infrastructure-on-cloud/
 part: 4
 date: 2024-07-27
 author: Quan Huynh
-subtitle: "Deploying EKS across accounts, autoscaling with Cluster Autoscaler and Karpenter, and picking node types to save cost."
-tags: [aws, vikki, banking, kubernetes, eks]
-image: /assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/cover.png
+subtitle: "How to run Kubernetes clusters that grow on salary day, shrink at night, and keep payments running in between."
+tags: [aws, banking, kubernetes, eks, karpenter]
+image: /assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/cover.svg
 ---
 
-The Kubernetes for Multiple AWS Accounts topic has two parts:
+On salary day, everybody opens the banking app before lunch. Kubernetes does its job and starts more
+copies of the payment service. Then the new copies wait. They have no server to run on, and nobody
+planned for one to appear.
 
-- Kubernetes Infrastructure for Scale
-- Kubernetes Communication Between Multiple AWS Accounts
+The usual reaction is to buy enough servers for the busiest hour and keep them running all month.
+That works, but most of those servers have nothing to do for the rest of the month.
 
-AWS provides the Elastic Kubernetes Service (EKS), which lets us deploy Kubernetes on AWS quickly. A few important questions about EKS: How do we deploy EKS in each account? How do we configure EKS autoscaling? Cluster Autoscaler or Karpenter? And how do we use nodes in the most cost-effective way?
+This chapter shows a better way: clusters that add servers in minutes and remove them when it's
+quiet. By the end you will be able to:
 
-## Deploying EKS in each account
+- decide where the clusters go in a multi-account setup;
+- explain the two kinds of scaling, and why you need both;
+- let Karpenter choose servers that fit the work;
+- use cheaper Spot servers without risking a payment.
 
-In the [Provisioning Infrastructure for Multiple AWS Accounts](/vikki-02-provisioning-infrastructure/) part, we discussed using Terraform to provision infrastructure — specifically, using the Operation account's credentials to run Terraform and provision infrastructure for the different accounts. Here is the directory structure for creating EKS in the dev environment:
+> **Note:** Updated in December 2026. The YAML was checked against the Kubernetes API and Karpenter
+> 1.16, but nothing was deployed to AWS. Names and numbers are examples.
 
+## Four Words You Need First
+
+- A *Pod* is one running copy of an application.
+- A *node* is a server that Pods run on. On AWS, it's usually an EC2 instance.
+- A *cluster* is a group of nodes managed together by Kubernetes.
+- *Amazon EKS* is Kubernetes on AWS. AWS runs the control plane, the part that makes the decisions. You
+  are responsible for the nodes, unless you ask AWS to manage them too.
+
+## One Cluster per Account and Environment
+
+[Chapter 1](/vikki-01-aws-account-management/) gave each kind of work its own account. The clusters
+follow the same lines: workload, data, observability, and operation each have their own, and nonprod
+is separate from prod.
+
+![One Terraform EKS module builds separate EKS clusters in the workload, data, observability, and operation accounts of nonprod and prod](/assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/clusters-per-account.svg)
+
+The picture is simplified. A nonprod account that holds both `dev` and `uat` has one cluster for each.
+
+One big shared cluster would be cheaper and easier to look after. But a mistake or a break-in there
+could reach everything in it, and one upgrade would touch every team on the same night. For a bank,
+that risk is too high.
+
+The price of separate clusters is repeated work. Each one needs upgrades, monitoring, and *add-ons*,
+the extra software a cluster needs for things like networking and DNS. Terraform makes this
+manageable: write one EKS module and use it in every account, in the folder layout from
+[chapter 2](/vikki-02-provisioning-infrastructure/). Upgrade nonprod first and prod after it, with
+the same code.
+
+If an account runs only a few small services, ask whether it needs Kubernetes at all. Not every
+account does.
+
+## Two Kinds of Scaling
+
+When traffic grows, two things have to happen, in this order:
+
+![More traffic starts new Pods; one stays Pending until a new node is added](/assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/two-kinds-of-scaling.svg)
+
+1. **More Pods.** Kubernetes starts more copies of the application. The *Horizontal Pod Autoscaler*
+   does this when, for example, CPU use goes over a target. [KEDA](https://keda.sh/) can do it from
+   other signals, such as the length of a queue.
+2. **More nodes.** If the new Pods don't fit on the existing nodes, they stay in the state `Pending`.
+   A node autoscaler sees them and adds a server.
+
+On salary day in the example above, only the first step happened.
+
+Both steps depend on one setting that is easy to skip: *requests*, the CPU and memory you reserve for
+each Pod. Kubernetes places Pods by their requests, not by what they really use. If the requests are
+too high, you pay for servers that are mostly idle. If they are too low, too many Pods land on one node
+and slow each other down. Measure what the application really uses, then set them.
+
+## Let Karpenter Choose the Server
+
+EKS has two well-known node autoscalers.
+
+**Cluster Autoscaler** is the older one. It works with groups of servers, and all servers in a group
+should have the [same CPU and memory](https://docs.aws.amazon.com/eks/latest/best-practices/cas.html).
+Suppose the group uses servers with 4 CPUs and one waiting Pod needs 1. You get another server with 4
+CPUs, and 3 of them stay empty. You can create more groups in different sizes, but then you have more
+groups to look after.
+
+**Karpenter** has no groups. It looks at the waiting Pods, adds up what they need, and asks EC2 for a
+server that fits. AWS started the project, and it's open source.
+
+![For a Pod that needs 1 CPU, Cluster Autoscaler adds a 4-CPU server with 3 CPUs empty; Karpenter adds a smaller server that fits](/assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/autoscaler-comparison.svg)
+
+Both can remove nodes that are hardly used. Karpenter can also replace a node with a cheaper one. When
+nodes are half empty, it moves the Pods together and removes the nodes that are no longer needed. This
+is called *consolidation*.
+
+You tell Karpenter what it may choose from in a *NodePool*. This one suits a nonprod account:
+
+```yaml
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: general
+spec:
+  template:
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      requirements:
+        - key: karpenter.sh/capacity-type
+          operator: In
+          values: ["spot", "on-demand"]
+        - key: karpenter.k8s.aws/instance-category
+          operator: In
+          values: ["c", "m", "r"]
+        - key: karpenter.k8s.aws/instance-generation
+          operator: Gt
+          values: ["5"]
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 5m
+    budgets:
+      - nodes: "10%"
+  limits:
+    cpu: "200"
 ```
-└── nonprod-terraform
-    ├── data-nonprod
-    │   ├── dev
-    │   │   ├── eks
-    ├── networking-nonprod
-    │   ├── dev
-    │   │   ├── eks
-    ├── observability-nonprod
-    │   ├── dev
-    │   │   ├── eks
-    ├── operation-nonprod
-    │   ├── dev
-    │   │   ├── eks
-    └── workload-nonprod
-        ├── dev
-        └── ├── eks
+
+- `nodeClassRef` points to an `EC2NodeClass`, a second object that holds the AWS details: the machine
+  image, the subnets, and the IAM role of the nodes. You have to create it too. It isn't shown here.
+- `requirements` lists what is allowed. The wider the choice, the easier it is to find a cheap server.
+  - `capacity-type` is how you pay. `on-demand` is the normal price. `spot` is much cheaper, but AWS can
+    take the server back. When both are allowed, Karpenter
+    [tries Spot first](https://karpenter.sh/docs/concepts/nodepools/).
+  - `instance-category` is the server family: `c` has more CPU, `r` has more memory, and `m` is in
+    between.
+  - `instance-generation` with `Gt` (greater than) `5` allows only generation 6 and newer.
+- `consolidationPolicy` lets Karpenter remove nodes that are empty or not well used.
+  `consolidateAfter: 5m` makes it wait until no Pod has come or gone on a node for five minutes, so
+  nodes don't start and stop all the time.
+- `budgets` lets Karpenter remove or replace at most 10% of the nodes at once.
+- `limits` stops this pool from growing past about 200 CPUs, so a mistake can't create an endless bill.
+
+One more thing: Karpenter runs as a Pod too, so it can't depend on nodes that it creates itself. Give
+it a small, fixed group of nodes, together with other system Pods.
+
+> **Tip:** If you don't want to run Karpenter yourself, look at
+> [EKS Auto Mode](https://docs.aws.amazon.com/eks/latest/userguide/automode.html). AWS runs Karpenter
+> and looks after the nodes for you, and charges a fee for it. A small platform team may find that
+> cheaper than its own time.
+
+For a new cluster, choose between Karpenter and Auto Mode. If you already use Cluster Autoscaler and it
+works, you don't have to hurry. Move when the wasted servers cost more than the migration.
+
+## Pay Less for the Same Servers
+
+EC2 sells the same server in different ways:
+
+| How you buy | Price | The catch |
+| --- | --- | --- |
+| On-Demand | Full price | None. Stop whenever you like. |
+| Savings Plans | [Up to 72% less](https://aws.amazon.com/savingsplans/compute-pricing/) | You commit to an amount for one or three years. |
+| Spot | [Up to 90% less](https://aws.amazon.com/ec2/spot/) | AWS can take the server back with a two-minute warning. |
+
+"Up to" is the best case, so check the prices for your region and server types.
+
+A good order is to let Karpenter remove the waste first, then buy a Savings Plan for what still runs
+day and night. If you buy the plan first, you may commit to paying for servers you don't need.
+
+For Spot, ask one question about each job: **what happens if it stops in two minutes?**
+
+![If a job starts again, use Spot; if another copy takes over, test Spot; if it is left half done, use On-Demand](/assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/spot-or-on-demand.svg)
+
+- **It just starts again.** Tests, image builds, and most nonprod work are like this. Use Spot.
+- **Another copy takes over.** A web service with several copies can handle it, if the copies are on
+  different servers. Spot is possible, but test it.
+- **Something is left half done.** A data migration or an end-of-day calculation can't simply stop.
+  Use On-Demand.
+
+In this design, production payments run On-Demand, because the lower price isn't worth the risk of a
+failed payment. In the production NodePool, the list of capacity types contains only `on-demand`.
+
+When you use Spot, set up an *interruption queue*, an Amazon SQS queue that receives the two-minute
+warnings from AWS. Karpenter reads it and starts a new node while the old one is still running.
+
+## Keep Payments Running While Nodes Come and Go
+
+Nodes now disappear regularly: Karpenter removes them, upgrades replace them, and sometimes hardware
+fails. That's fine, as long as an application never has all its copies in one place.
+
+Two settings take care of it. The first spreads the copies over *Availability Zones*, which are separate
+groups of data centers in one AWS region. It's the `topologySpreadConstraints` part of this Deployment:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: payments
+  template:
+    metadata:
+      labels:
+        app: payments
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: payments
+      containers:
+        - name: payments
+          image: example.com/payments:1.4.0
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              memory: 1Gi
 ```
 
-## Scaling
+- `topologyKey` says what to spread over, here the zone. `labelSelector` says which Pods to count.
+- `maxSkew: 1` means the number of copies in two zones may differ by one at most. With three zones and
+  three copies, each zone gets one.
+- `whenUnsatisfiable: DoNotSchedule` makes the rule strict. If the right zone has no room, the new Pod
+  waits.
+- `requests` reserves half a CPU (`500m`) and 1 GiB of memory for each copy. The memory limit is the most
+  a copy may use. If it needs more, Kubernetes stops it and starts it again.
 
-After deploying EKS in each account, the next concern is how to configure scaling for EKS. AWS EKS has two main parts: the Control Plane, managed by AWS, and the EKS Node Group (the EC2 instances that Kubernetes Pods are deployed onto). The part we need to scale is the Node Group. Before discussing how to scale the Node Group, let's review the techniques for scaling applications in Kubernetes — there are 4:
+The second setting is a *PodDisruptionBudget*. It says how many copies must keep running while nodes are
+being replaced:
 
-- **Application Tuning**: scale the processes within a Pod or optimize through code.
-- **Horizontal Pod Autoscaling**: scale horizontally by adding more Pods.
-- **Vertical Pod Autoscaling**: scale vertically by increasing a Pod's CPU or memory.
-- **Cluster Autoscaling**: scale horizontally by adding more Nodes.
+```yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: payments
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: payments
+```
 
-![Scaling techniques](/assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/scaling-techniques.png)
+![Three payments copies in three Availability Zones; two keep running while one node is replaced](/assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/spread-and-budget.svg)
 
-In this part I focus mainly on Cluster Autoscaling. For Horizontal Pod Autoscaling, see [Kubernetes Event-driven Autoscaling](https://keda.sh/); for Vertical Pod Autoscaling, see the [Vertical Pod Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler).
+`selector` finds the Pods by their label, and `minAvailable: 2` keeps at least two of them running. With
+three copies in three zones, Karpenter can replace one node while the other two copies keep serving
+customers.
 
-## Cluster Autoscaling
+There are limits to know about:
 
-EKS provides two solutions for scaling a cluster:
+- The budget covers planned work. It can't stop a server from failing or Spot from being taken back.
+  Spreading the copies helps there.
+- Don't set `minAvailable` to the same number as `replicas`. Then no copy may be moved, and node
+  upgrades get stuck.
+- The application has to finish its open requests when Kubernetes tells it to stop. By default it has
+  30 seconds.
 
-- **Cluster Autoscaler**: works based on Auto Scaling Groups (ASG).
-- **Open-source Karpenter**: works directly with Amazon EC2 instances.
+## What to Watch
 
-Both Cluster Autoscaler and Karpenter scale by adjusting the number of EC2 instances in the Node Group. If a new Pod is deployed and the current number of EC2 instances isn't enough, the autoscaler automatically creates more EC2 instances. Likewise, when the number of Pods drops, if an EC2 instance has no Pods deployed on it, the autoscaler automatically deletes that instance to save resources.
+Set an alert for the first of these, and look at the other three every week:
 
-![Cluster Autoscaler](/assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/cluster-autoscaler.png)
+- **Pods in `Pending` for more than a few minutes.** Karpenter can't find a server, or the pool has
+  reached its limit.
+- **How much of the reserved CPU is really used.** If it's low, the requests are too high.
+- **How close each NodePool is to its limit.** It should have room for the next salary day.
+- **Free addresses in the subnets.** Pods use addresses from the VPC, as described in
+  [chapter 3](/vikki-03-networking/). When they run out, new Pods can't start, however many servers
+  you have.
 
-However, Cluster Autoscaler was the first solution for scaling EKS, so it has some limitations. Cluster Autoscaler works based on ASGs, and an ASG works based on a Launch Template. With each Launch Template, we can only define a single EC2 instance type, and each instance type has fixed CPU and memory. This often leads to wasted resources when scaling the Node Group.
+Test the scaling under heavy load before salary day. New nodes usually need a minute or more to be
+ready, so for a peak that you know is coming, raise the minimum number of Pods a few hours earlier.
 
-For example, in an ASG we use the EC2 type m5a.large (2 vCPUs, 8 GiB). EKS is currently running 16 Pods, each Pod needing 0.5 vCPUs and 2 GiB, so we need 4 m5a.large instances. When the system receives more requests, Kubernetes automatically scales up by one Pod. However, since there aren't enough EC2 instances, Cluster Autoscaler creates a new one. Because it uses an ASG, the created instance must be m5a.large. The new Pod is deployed on this new instance. Since each Pod only needs 0.5 vCPUs and 2 GiB, we end up with 1.5 vCPUs and 6 GiB of leftover resources.
+## Summary
 
-We can avoid this limitation by creating multiple different ASGs, but that makes the configuration more complex and harder to optimize. Karpenter was created to solve Cluster Autoscaler's problem.
+- Each account and environment has its own cluster, built from the same Terraform module.
+- Scaling has two parts: more Pods, then more nodes. Both need requests that match real use.
+- Karpenter picks servers that fit the waiting Pods and removes the ones that aren't needed. Always
+  set a limit.
+- Use Spot for work that can start again, and On-Demand for work that can't.
+- Spread the copies over zones and set a PodDisruptionBudget, so that nodes can come and go.
 
-Karpenter is an open-source project developed by AWS. Like Cluster Autoscaler, Karpenter adjusts the number of EC2 instances as Pods are deployed, but it doesn't work based on ASGs — it works directly with EC2, so it creates instances in the most resource-optimal way.
-
-![Karpenter](/assets/images/posts/vikki-04-kubernetes-infrastructure-for-scale/karpenter.png)
-
-As in the picture above, consider this example: 5 Pods (0.75 vCPUs, 1.5 GiB) are pending deployment. The current number of EC2 instances is 2 (1 vCPU, 2 GiB), so each can host only 1 Pod, leaving 3 Pods pending. With Cluster Autoscaler we'd need 3 more instances, wasting 1.25 vCPUs (0.25 vCPU per instance). Karpenter, on the other hand, initially — to minimize deployment delay — looks for a suitable EC2 instance to deploy the remaining 3 Pods. After all Pods are deployed, Karpenter takes more time to compute and re-select the most optimal EC2 instances for the Pods; after the new instance is created, it launches the Pods on the new instance and only then deletes the old instances. Read more about Karpenter here: [Getting Started](https://karpenter.sh/v0.37/getting-started/getting-started-with-karpenter/).
-
-For new EKS infrastructure, you should use Karpenter for the best cost optimization; for older EKS infrastructure, if you have the time, you can migrate from Cluster Autoscaler to Karpenter. The Vikki infrastructure uses Karpenter to scale EKS.
-
-## Using nodes cost-effectively
-
-AWS EC2 has four pricing models:
-
-- **On-Demand Instances**: pay per hour, e.g. $0.01/hour.
-- **Savings Plans**: buy a discount plan, saving 20–30% compared to On-Demand.
-- **Reserved Instances**: similar to Savings Plans and saving even more, but limited to an instance type — for example, if you buy the `m5` family you can only use that family.
-- **Spot Instances**: with this model, EC2 saves up to 90% compared to On-Demand, but our instances can be reclaimed at any time. Spot instances are created from AWS's spare capacity when no other customer is using it. However, if that capacity is requested by another customer, our instance is reclaimed.
-
-I won't cover how to buy Savings Plans and Reserved Instances in this part. AWS EKS Node Groups let us combine On-Demand and Spot Instances. In dev and UAT environments, if our application can tolerate 5–10 minutes of downtime without much impact, we should combine running nodes in both modes. Karpenter makes this simpler.
-
-We create EKS with an On-Demand Node Group for the applications in Kubernetes's `kube-system` namespace — these are usually critical applications that shouldn't go down — and we deploy the Karpenter Controller onto this On-Demand Node Group to ensure it doesn't stop working midway. Then we configure Karpenter to create Spot Instance Node Groups for the remaining Pods.
-
-To limit downtime when AWS reclaims Spot instances, we can run an application with 2 Pods and configure Spread Constraints so the 2 Pods are not deployed on the same EC2 instance. If one Spot instance is reclaimed, one Pod is still running while Karpenter recreates another instance. In addition, Karpenter supports configuring a Node Termination Handler to run certain tasks before a Spot instance is reclaimed.
-
-As for deciding which applications should run on On-Demand Node Groups and which can run on Spot Instances to best optimize infrastructure cost, let me use the example of EKS running CI/CD in the Operation account. For CI/CD, we can summarize two important areas: CI/CD for Workload and CI/CD for Data.
-
-CI/CD for Workload typically only includes the steps: run lint, run tests, build the Docker image, security scan, push the image to ECR, and run CD. These steps, even if interrupted midway, don't matter much — we just rerun from the start — so for CI/CD in the Workload account we can use Spot Node Groups.
-
-CI/CD for Data, on the other hand, usually includes very important tasks such as data aggregation, data partitioning, and data migration. If these steps die midway, the impact is large, so for CI/CD in the Data account we should use On-Demand Node Groups.
-
-In the next part, we'll talk about how applications in EKS communicate across different accounts.
+The clusters are running and their networks are connected, but an application in one cluster can't yet
+find a service in another by its name. In the
+[next chapter](/vikki-05-kubernetes-cross-cluster-communication/), it makes that call without
+using the public internet.

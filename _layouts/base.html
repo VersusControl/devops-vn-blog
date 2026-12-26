@@ -4,13 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% assign asset_ver = site.time | date: '%s' %}
-  <title>{% if page.title and page.title != "Home" %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <title>{% if page.title and page.title != "Home" %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ asset_ver }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}?v={{ asset_ver }}">
   <link rel="apple-touch-icon" href="{{ '/assets/images/favicon.png' | relative_url }}?v={{ asset_ver }}">
+  {% if page.noindex %}<meta name="robots" content="noindex, follow">
+  {% endif %}<script src="{{ '/assets/js/search.js' | relative_url }}?v={{ asset_ver }}" data-index="{{ '/search.json' | relative_url }}?v={{ asset_ver }}" data-search="{{ '/search/' | relative_url }}" data-topics="{{ '/topics/' | relative_url }}" data-tags="{{ '/tags/' | relative_url }}" defer></script>
   {% feed_meta %}
   {% seo %}
 </head>
@@ -19,6 +21,11 @@
     <div class="container">
       <a class="site-logo" href="{{ '/' | relative_url }}">
         <img class="logo-img" src="{{ '/assets/images/logo.png' | relative_url }}?v={{ asset_ver }}" alt="{{ site.title }}">
+      </a>
+      <a class="site-search" href="{{ '/search/' | relative_url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <span class="site-search-label">Search</span>
+        <span class="site-search-key" aria-hidden="true">/</span>
       </a>
       <nav class="site-nav">
         <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Home</a>

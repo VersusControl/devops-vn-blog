@@ -1,14 +1,19 @@
 ---
 layout: page
-title: "Vikki — Banking Infrastructure on Cloud"
+title: "Banking Infrastructure on Cloud"
 permalink: /vikki-banking-infrastructure-on-cloud/
 cover: /assets/images/series/vikki-banking-series.svg
 ---
 
-A short series sharing the infrastructure architecture of a banking system on the
-cloud (AWS). This is knowledge I learned through our product, the **Vikki digital
-bank**, so the architecture may or may not fit your business. Note: the architecture
-here is for reference only and doesn't fully match Vikki's actual system.
+This series describes a reference design for running a digital bank on AWS: how to split the work
+across accounts, build them with Terraform, connect their networks, and run Kubernetes in more than
+one of them.
+
+The design is based on experience building a digital bank, but it isn't the design of any real bank.
+Names, account IDs, and domains are examples. Your business may need something different, so use it
+as a starting point.
+
+Chapters 1 to 5 were updated in December 2026. Chapters 6 and 7 are on Medium.
 
 ## Series
 

@@ -7,7 +7,7 @@ part: 8
 date: 2026-09-09
 author: Quan Huynh
 subtitle: "Build and scan an image in CI, then promote its exact digest through a Kubernetes rollout you can observe and undo."
-tags: [docker, ci-cd, github-actions, kubernetes, container-registry, deployments]
+tags: [docker, ci-cd, github-actions, kubernetes, container-registry, deployment]
 image: /assets/images/posts/docker-advanced-08-cicd-and-kubernetes/cover.svg
 ---
 

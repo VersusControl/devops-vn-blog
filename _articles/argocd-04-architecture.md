@@ -31,6 +31,7 @@ separate component to handle each corresponding task, including:
 ![ArgoCD components](/assets/images/posts/argocd-04-architecture/components.png)
 
 *Image drawn from the book GitOps and Kubernetes.*
+{:.caption}
 
 ### ArgoCD Repo Server
 

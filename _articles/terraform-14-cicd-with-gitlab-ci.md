@@ -7,7 +7,7 @@ part: 14
 date: 2023-03-22
 author: Quan Huynh
 subtitle: "Automate terraform plan and apply with GitLab CI, and deploy to multiple environments using Terraform Workspaces."
-tags: [terraform, iac, aws, cicd]
+tags: [terraform, iac, aws, ci-cd]
 image: /assets/images/posts/terraform-14-cicd-with-gitlab-ci/01.png
 ---
 

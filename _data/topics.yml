@@ -1,0 +1,62 @@
+# Topics shown on /topics/ and under "Explore by topic" on the home page, in
+# this order.
+# `slug` is the address (/topics/#slug), so don't change it once it's published.
+# An article belongs to a topic when it has at least one of `tags`. A topic with
+# no articles is hidden. `description` is one short sentence.
+# Series are matched by the page: a series appears in a topic when more than half
+# of its chapters have one of the topic's tags.
+
+- name: "Kubernetes"
+  slug: kubernetes
+  tags: [kubernetes]
+  description: "Run, connect, upgrade, and debug applications on a cluster."
+
+- name: "Docker"
+  slug: docker
+  tags: [docker]
+  description: "Build small images and run containers, from your laptop to production."
+
+- name: "AWS"
+  slug: aws
+  tags: [aws]
+  description: "Design, build, and secure systems on Amazon Web Services."
+
+- name: "Infrastructure as Code"
+  slug: terraform
+  tags: [terraform, iac, cdk]
+  description: "Describe your infrastructure in code with Terraform and the AWS CDK."
+
+- name: "Security"
+  slug: security
+  tags: [security]
+  description: "See how real attacks work, then close the gaps they use."
+
+- name: "Service Mesh"
+  slug: service-mesh
+  tags: [service-mesh]
+  description: "Control, secure, and observe traffic between services with Istio."
+
+- name: "Networking"
+  slug: networking
+  tags: [networking]
+  description: "Follow a request through DNS, routing, load balancers, and containers."
+
+- name: "GitOps"
+  slug: gitops
+  tags: [gitops]
+  description: "Keep a cluster in step with a Git repository using Argo CD."
+
+- name: "CI/CD"
+  slug: ci-cd
+  tags: [ci-cd]
+  description: "Build, test, and release with pipelines that are safe to run."
+
+- name: "Linux"
+  slug: linux
+  tags: [linux]
+  description: "Commands and fixes for everyday work on a server."
+
+- name: "DevOps"
+  slug: devops
+  tags: [devops]
+  description: "The core skills of the job: containers, networks, and automation."
